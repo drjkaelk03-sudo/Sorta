@@ -1,42 +1,69 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-export default function handler(req, res) {
-  try {
-    const file = join(process.cwd(), 'api', 'puzzles.json');
-    const puzzles = JSON.parse(readFileSync(file, 'utf8'));
+const PUZZLES_PATH = join(process.cwd(), 'api', 'puzzles.json');
+let cachedPuzzles = null;
 
-    // --- FIX: TAMPER-PROOF GLOBAL ROLLOVER ---
-    // We stripped the req.query.tz vulnerability. 
-    // The server dictates the time (America/New_York). 
-    // 'en-CA' cleanly outputs the YYYY-MM-DD format we need.
+function loadPuzzles() {
+  if (!cachedPuzzles) {
+    cachedPuzzles = JSON.parse(readFileSync(PUZZLES_PATH, 'utf8'));
+  }
+  return cachedPuzzles;
+}
+
+function shuffleAvoidingExactOrder(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (arr.length > 1 && arr.every((item, idx) => item.id === items[idx].id)) {
+    [arr[0], arr[1]] = [arr[1], arr[0]];
+  }
+  return arr;
+}
+
+export default function handler(req, res) {
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  try {
+    const puzzles = loadPuzzles();
     const dateString = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 
-    let puzzle = puzzles.find(p => p.date === dateString) || puzzles[puzzles.length - 1];
+    // Prefer exact scheduled date; if schedule expired, deterministically cycle by day
+    const dayIndex = Math.floor(Date.parse(`${dateString}T00:00:00Z`) / 86400000);
+    const fallbackIndex = ((dayIndex % puzzles.length) + puzzles.length) % puzzles.length;
+    let puzzle = puzzles.find((p) => p.date === dateString) || puzzles[fallbackIndex];
 
-    // --- HUMAN ERROR SANITY CHECK ---
-    let isCorrupted = false;
+    // Integrity check
     const idSet = new Set();
-    if (puzzle.items.length !== 6) isCorrupted = true;
-    puzzle.items.forEach(item => {
-      if (idSet.has(item.id)) isCorrupted = true;
-      idSet.add(item.id);
-    });
-    
-    if (isCorrupted) {
-      console.error(`CRITICAL: Puzzle data corrupted for date: ${dateString}`);
-      puzzle = puzzles[0]; 
+    let isCorrupted = !Array.isArray(puzzle?.items) || puzzle.items.length !== 6;
+    if (!isCorrupted) {
+      for (const item of puzzle.items) {
+        if (!item?.id || idSet.has(item.id)) {
+          isCorrupted = true;
+          break;
+        }
+        idSet.add(item.id);
+      }
     }
 
-    // --- ANTI-CHEAT PAYLOAD STRIPPING ---
-    const secureItems = puzzle.items.map(item => ({
-      id: item.id,
-      title: item.title
-      // Intentionally omitting 'numericValue' and 'displayValue'
+    if (isCorrupted) {
+      console.error(`CRITICAL: Puzzle data corrupted for date: ${dateString}`);
+      puzzle = puzzles[0];
+    }
+
+    // Anti-cheat: strip values AND shuffle order before sending to client
+    const secureItems = shuffleAvoidingExactOrder(puzzle.items).map(({ id, title }) => ({
+      id,
+      title
     }));
 
-    res.status(200).json({ ...puzzle, items: secureItems });
-  } catch (e) {
-    res.status(500).json({ error: 'Failed to load puzzle' });
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({ ...puzzle, items: secureItems, preShuffled: true });
+  } catch {
+    return res.status(500).json({ error: 'Failed to load puzzle' });
   }
 }
