@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Reorder, motion, animate } from 'framer-motion';
 
 export default function GameTile({ item, index, phase, gameState, handleKeyDown, dailyPuzzle, maxRevealedValue, onDragEnd, tileStatus }) {

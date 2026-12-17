@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import GameBoard from './components/GameBoard';
 
 // ==========================================
@@ -63,7 +63,9 @@ export default function App() {
               return;
             }
           }
-        } catch(cacheErr) {}
+        } catch {
+          // Ignore corrupted cache
+        }
 
         if (isMounted) {
           console.error("Cache failed or expired. Initializing Emergency Puzzle.");

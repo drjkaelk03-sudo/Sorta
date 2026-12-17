@@ -17,7 +17,7 @@ export function getOrCreateAnonId() {
       localStorage.setItem(ANON_ID_KEY, id);
     }
     return id;
-  } catch (error) {
+  } catch {
     if (!fallbackSessionId) {
       fallbackSessionId = `tmp_${Math.random().toString(36).slice(2, 14)}`;
     }
@@ -41,22 +41,29 @@ export function sendTelemetry(eventData) {
     }
     fetch(TELEMETRY_ENDPOINT, { method: 'POST', body: blob, keepalive: true }).catch(() => {});
     return true;
-  } catch (e) {
+  } catch {
     return false;
   }
 }
 
 export function useTelemetry(puzzleId, isPuzzleComplete) {
-  const sessionStartTime = useRef(Date.now());
-  const attemptStartTime = useRef(Date.now());
+  const sessionStartTime = useRef(null);
+  const attemptStartTime = useRef(null);
   const lastAttemptState = useRef({ num: 0, scoreK: 0 });
-  
+
   // FIX #3: Telemetry Spam / DDoS Preventer
   const hasAbandoned = useRef(false);
 
+  useEffect(() => {
+    const now = Date.now();
+    sessionStartTime.current = now;
+    attemptStartTime.current = now;
+    hasAbandoned.current = false;
+  }, [puzzleId]);
+
   const logAttempt = useCallback((attemptNum, scoreK, swapsCount) => {
     const now = Date.now();
-    const timeOnAttemptMs = now - attemptStartTime.current;
+    const timeOnAttemptMs = attemptStartTime.current ? now - attemptStartTime.current : 0;
     lastAttemptState.current = { num: attemptNum, scoreK };
 
     sendTelemetry({ event: 'attempt_submit', puzzleId, attemptNum, scoreK, swapsCount, timeOnAttemptMs });
@@ -68,12 +75,13 @@ export function useTelemetry(puzzleId, isPuzzleComplete) {
       // Only fire the abandoned event once per puzzle session to prevent spamming the database
       if (document.visibilityState === 'hidden' && !isPuzzleComplete && lastAttemptState.current.num > 0 && !hasAbandoned.current) {
         hasAbandoned.current = true;
+        const now = Date.now();
         sendTelemetry({
           event: 'puzzle_abandoned',
           puzzleId,
           lastAttemptNum: lastAttemptState.current.num,
           lastScoreK: lastAttemptState.current.scoreK,
-          totalTimeElapsedMs: Date.now() - sessionStartTime.current,
+          totalTimeElapsedMs: sessionStartTime.current ? now - sessionStartTime.current : 0,
         });
       }
     };

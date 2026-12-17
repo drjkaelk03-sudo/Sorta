@@ -9,13 +9,13 @@ export const initAudio = () => {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (AudioContextClass) audioCtx = new AudioContextClass();
     }
-    
+
     if (audioCtx) {
       // 1. Attempt standard resume
       if (audioCtx.state === 'suspended') {
         audioCtx.resume().catch(() => {});
       }
-      
+
       // 2. FIX: The iOS WebKit Unlocker
       // Play a microscopic, silent buffer immediately to permanently authorize the audio context
       const buffer = audioCtx.createBuffer(1, 1, 22050);
@@ -24,7 +24,7 @@ export const initAudio = () => {
       source.connect(audioCtx.destination);
       source.start(0);
     }
-  } catch (e) {
+  } catch {
     console.warn("Audio initialization bypassed.");
   }
 };
@@ -61,7 +61,9 @@ export const playAudio = (type, isMuted) => {
         osc.stop(time + 0.3);
       });
     }
-  } catch (e) {}
+  } catch {
+    // Ignore audio playback errors on restricted devices
+  }
 };
 
 export const triggerHaptic = (type) => {
@@ -73,5 +75,7 @@ export const triggerHaptic = (type) => {
       if (type === 'success') window.navigator.vibrate([30, 50, 30, 50, 100]);
       if (type === 'error') window.navigator.vibrate([100, 30, 100]);
     }
-  } catch (e) {}
+  } catch {
+    // Ignore unsupported vibration API errors
+  }
 };

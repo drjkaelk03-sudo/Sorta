@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Reorder, motion, AnimatePresence } from "framer-motion";
 import { Share, Volume2, VolumeX, BarChart2 } from "lucide-react";
 
@@ -110,7 +110,7 @@ export default function GameBoard({ dailyPuzzle }) {
           const data = await response.json();
           setCommunityStats(data);
         }
-      } catch (error) {
+      } catch {
         console.warn(
           "Server offline. Loading mock community stats for preview.",
         );
@@ -273,7 +273,9 @@ export default function GameBoard({ dailyPuzzle }) {
                 gain.connect(tempAudioCtx.destination);
                 osc.start(tempAudioCtx.currentTime);
                 osc.stop(tempAudioCtx.currentTime + 0.3);
-              } catch (e) {}
+              } catch {
+                // Ignore audio playback errors
+              }
             }
           }, i * 200);
         });
