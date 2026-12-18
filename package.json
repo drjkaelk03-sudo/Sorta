@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "audit:puzzles": "node tools/audit-puzzles.mjs",
-    "check": "npm run lint && npm run audit:puzzles && npm run build"
+    "check": "npm run lint && npm run audit:puzzles && npm run test:js && npm run build",
+    "test:js": "node --test tests/*.test.mjs",
+    "test:py": "python3 -m unittest discover -s tests -v",
+    "test": "npm run test:js && npm run test:py"
   },
   "dependencies": {
     "framer-motion": "^12.43.0",
@@ -25,5 +28,8 @@
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
     "vite": "^8.1.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }
