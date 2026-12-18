@@ -1,20 +1,17 @@
-import os
+import argparse
 import json
+import os
+import sys
 import time
+from pathlib import Path
+
 from dotenv import load_dotenv
 from google import genai
 from pydantic import BaseModel, Field
 
-# 1. Load the hidden variables from your .env.local file
-load_dotenv(".env.local")
+ARCHIVE_PATH = Path("api/puzzles.json")
+DEFAULT_OUTPUT_PATH = Path("review_queue.json")
 
-# 2. Securely pull the key from the environment
-api_key = os.environ.get("GEMINI_API_KEY")
-if not api_key:
-    print("❌ Error: GEMINI_API_KEY not found in .env.local file.")
-    exit(1)
-
-client = genai.Client(api_key=api_key)
 
 # --- SCHEMA DEFINITIONS ---
 class PuzzleItem(BaseModel):
@@ -24,15 +21,18 @@ class PuzzleItem(BaseModel):
     tile_type: str = Field(description="Must be 'Baseline' or the exact name of the Special Tile used (e.g., 'Trojan Horse', 'Conditional').")
     knowledge_tier: str = Field(description="Must be exactly 'Popular' or 'Niche'.")
 
+
 class DailyPuzzle(BaseModel):
     category_title: str = Field(description="The overarching theme (e.g., 'Blockbuster Run-times', 'Deep-Sea Trench Depths').")
     metric: str = Field(description="What the player is sorting by (e.g., 'Minutes', 'Meters Below Sea Level', 'Gross Revenue').")
     theme_scope: str = Field(description="Must be exactly 'Broad Theme', 'Niche Theme', or 'Freaky Friday Special'.")
     format_type: str = Field(description="Must be 'Standard 3/3 Split' OR the exact name of the Freaky Friday Special Edition used.")
-    items: list[PuzzleItem] = Field(description="Exactly 6 items tailored to the format rules.")
+    items: list[PuzzleItem] = Field(description="Exactly 6 items with strictly distinct numeric values, sorted highest value to lowest value.")
+
 
 class PuzzleBatch(BaseModel):
     puzzles: list[DailyPuzzle] = Field(description="A batch of exactly 30 daily puzzles.")
+
 
 # --- THE MASTER PROMPT ---
 SYSTEM_PROMPT = """
@@ -42,16 +42,16 @@ Your job is to generate a batch of exactly 30 daily puzzles (a full month of con
 RULE 1: THE MACRO SCHEDULE (PACING & STAGGERING)
 - Every 7th puzzle (Puzzles #7, #14, #21, #28) MUST be a "Freaky Friday Special Edition".
 - For the remaining 26 standard puzzles, strictly ALTERNATE the overarching theme scope:
-    * Standard Odd Days (Puzzles #1, #3, #5, #9, etc.): MUST be a "Broad Theme".
-    * Standard Even Days (Puzzles #2, #4, #6, #8, etc.): MUST be a "Niche Theme".
+  - Standard Odd Days (Puzzles #1, #3, #5, #9, etc.): MUST be a "Broad Theme".
+  - Standard Even Days (Puzzles #2, #4, #6, #8, etc.): MUST be a "Niche Theme".
 
 RULE 2: THEME SCOPE DEFINITIONS
 1. BROAD THEMES (Accessible / Mainstream):
-   - Focus on topics rooted in universally shared experiences, popular culture, everyday commerce, food, sports, and common general knowledge.
-   - Players should intuitively recognize the domain without needing specialized background knowledge.
+  - Focus on topics rooted in universally shared experiences, popular culture, everyday commerce, food, sports, and common general knowledge.
+  - Players should intuitively recognize the domain without needing specialized background knowledge.
 2. NICHE THEMES (Specialist / Deep-Dive):
-   - Focus on focused academic, historical, scientific, or subculture topics (e.g., specialized historical milestones, marine geology, architectural feats, aviation records).
-   - The puzzle must still remain deductible through logic, scale differences, and tile context clues rather than pure blind guesswork.
+  - Focus on focused academic, historical, scientific, or subculture topics (e.g., specialized historical milestones, marine geology, architectural feats, aviation records).
+  - The puzzle must still remain deductible through logic, scale differences, and tile context clues rather than pure blind guesswork.
 
 RULE 3: THE STANDARD DAILY FORMAT (6 ITEMS PER PUZZLE)
 For all 26 standard puzzles, you must strictly enforce:
@@ -84,57 +84,106 @@ For Puzzles #7, #14, #21, and #28, set theme_scope to 'Freaky Friday Special' an
 11. The Probability Paradox
 12. The Lifespan Lottery
 
-RULE 6: THE ENCYCLOPEDIA MANDATE
+RULE 6: THE ENCYCLOPEDIA MANDATE & MATHEMATICAL INTEGRITY
 - Maintain complete topical variety across all 30 puzzles.
 - Never repeat any specific entity, historical event, animal, or person across the entire 30-puzzle batch.
+- Every puzzle MUST have 6 strictly distinct numeric values (zero ties) ordered from HIGHEST numeric value first to LOWEST numeric value last.
 
 Output exactly 30 puzzles adhering strictly to this schema and blueprint.
 """
 
-def generate_puzzles():
+
+def load_existing_titles(archive_path=ARCHIVE_PATH):
+    if not archive_path.exists():
+        return []
+    try:
+        puzzles = json.loads(archive_path.read_text(encoding="utf-8"))
+        return [p["title"].strip() for p in puzzles if isinstance(p, dict) and p.get("title")]
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
+def build_prompt():
+    existing_titles = load_existing_titles()
+    if not existing_titles:
+        return SYSTEM_PROMPT
+    avoid_list = "\n".join(f"- {title}" for title in existing_titles)
+    return (
+        f"{SYSTEM_PROMPT}\n\n"
+        f"PREVIOUSLY PUBLISHED CATEGORIES (DO NOT REPEAT THESE THEMES OR TITLES):\n"
+        f"{avoid_list}\n"
+    )
+
+
+def generate_puzzles(model_name, output_path=DEFAULT_OUTPUT_PATH):
+    load_dotenv(".env.local")
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        print("❌ Error: GEMINI_API_KEY not found in .env.local or environment.")
+        sys.exit(1)
+
+    client = genai.Client(api_key=api_key)
+    prompt = build_prompt()
+
     print("🤖 Consulting Gemini to design 30 signature SORTA puzzles...")
     print("🔄 Staggering Macro Themes: Alternating Broad vs. Niche days...")
     print("🌍 Enforcing the 4/2 Knowledge Split & 3/3 Mechanical Split...")
     print("🎰 Scheduling 4 Freaky Friday Special Editions...")
-    
+
+    config = {
+        "response_mime_type": "application/json",
+        "response_schema": PuzzleBatch,
+        "max_output_tokens": 32768,
+    }
+    if not model_name.startswith("gemini-4"):
+        config["temperature"] = 0.85
+
     max_retries = 3
     base_delay = 5
-    
+
     for attempt in range(max_retries):
         try:
-            print(f"📡 Requesting generation from Gemini 3.6 Flash (Attempt {attempt + 1}/{max_retries})...")
-            
+            print(f"📡 Requesting generation from {model_name} (Attempt {attempt + 1}/{max_retries})...")
             response = client.models.generate_content(
-                model="gemini-3.6-flash",
-                contents=SYSTEM_PROMPT,
-                config={
-                    "response_mime_type": "application/json",
-                    "response_schema": PuzzleBatch,
-                    "temperature": 0.85
-                }
+                model=model_name,
+                contents=prompt,
+                config=config,
             )
-            
-            output_file = "review_queue.json"
-            with open(output_file, "w", encoding="utf-8") as f:
-                f.write(response.text)
-                
-            print(f"✅ Success! 30 weaponized, staggered puzzles saved to {output_file}.")
-            return 
-            
-        except Exception as e:
-            error_msg = str(e)
+
+            batch = PuzzleBatch.model_validate_json(response.text)
+            output_path.write_text(
+                json.dumps(batch.model_dump(), indent=2) + "\n",
+                encoding="utf-8",
+            )
+            print(f"✅ Success! {len(batch.puzzles)} validated puzzles saved to {output_path}.")
+            return
+
+        except Exception as err:
+            error_msg = str(err)
             if "503" in error_msg or "429" in error_msg:
                 print(f"⚠️ Server high load. Retrying in {base_delay}s...")
                 time.sleep(base_delay)
                 base_delay *= 2
             else:
-                print(f"❌ Critical API Error: {error_msg}")
+                print(f"❌ Critical API/Validation Error: {error_msg}")
                 break
-                
+
     print("❌ Generation failed after retries. Please check API status.")
+    sys.exit(1)
+
 
 if __name__ == "__main__":
-    generate_puzzles()
-
-    #python tools/generator.py
-    #python tools/publish.py
+    parser = argparse.ArgumentParser(description="Generate a 30-day Sorta puzzle batch via Gemini.")
+    parser.add_argument(
+        "--model",
+        default=os.environ.get("GEMINI_MODEL", "gemini-3.6-flash"),
+        help="Gemini model ID (default: GEMINI_MODEL env or gemini-3.6-flash)",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT_PATH,
+        help="Output path for the review queue JSON (default: review_queue.json)",
+    )
+    args = parser.parse_args()
+    generate_puzzles(model_name=args.model, output_path=args.output)

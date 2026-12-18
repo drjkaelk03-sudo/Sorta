@@ -35,7 +35,7 @@
         "id": "5",
         "title": "FACEBOOK BUYS INSTAGRAM",
         "displayValue": "$1.00B",
-        "numericValue": 1.0
+        "numericValue": 1
       },
       {
         "id": "6",
@@ -187,44 +187,44 @@
     "id": 5,
     "date": "2026-08-21",
     "title": "Global Heat",
-    "unit": "\u00b0F",
+    "unit": "°F",
     "topLabel": "HOTTEST",
     "bottomLabel": "COLDEST",
     "items": [
       {
         "id": "1",
         "title": "SURFACE OF THE SUN",
-        "displayValue": "9,932 \u00b0F",
+        "displayValue": "9,932 °F",
         "numericValue": 9932
       },
       {
         "id": "2",
         "title": "LAVA (AVERAGE)",
-        "displayValue": "2,000 \u00b0F",
+        "displayValue": "2,000 °F",
         "numericValue": 2000
       },
       {
         "id": "3",
         "title": "VENUS (SURFACE)",
-        "displayValue": "867 \u00b0F",
+        "displayValue": "867 °F",
         "numericValue": 867
       },
       {
         "id": "4",
         "title": "DEATH VALLEY RECORD",
-        "displayValue": "134 \u00b0F",
+        "displayValue": "134 °F",
         "numericValue": 134
       },
       {
         "id": "5",
         "title": "SAHARA DESERT AVERAGE",
-        "displayValue": "86 \u00b0F",
+        "displayValue": "86 °F",
         "numericValue": 86
       },
       {
         "id": "6",
         "title": "ROOM TEMPERATURE",
-        "displayValue": "72 \u00b0F",
+        "displayValue": "72 °F",
         "numericValue": 72
       }
     ]
@@ -363,7 +363,7 @@
         "id": "6",
         "title": "MR. BRIGHTSIDE (THE KILLERS)",
         "displayValue": "2.0 B",
-        "numericValue": 2.0
+        "numericValue": 2
       }
     ]
   },
@@ -585,7 +585,7 @@
       },
       {
         "id": "5",
-        "title": "JALAPE\u00d1O",
+        "title": "JALAPEÑO",
         "displayValue": "5,000",
         "numericValue": 5
       },
@@ -655,7 +655,7 @@
         "id": "1",
         "title": "FACEBOOK",
         "displayValue": "3.0 B",
-        "numericValue": 3.0
+        "numericValue": 3
       },
       {
         "id": "2",
@@ -667,7 +667,7 @@
         "id": "3",
         "title": "WHATSAPP",
         "displayValue": "2.0 B",
-        "numericValue": 2.0
+        "numericValue": 2
       },
       {
         "id": "4",
@@ -1315,19 +1315,19 @@
       },
       {
         "id": "4",
-        "title": "ED SHEERAN (THE \u00f7 TOUR)",
+        "title": "ED SHEERAN (THE ÷ TOUR)",
         "displayValue": "$776 M",
         "numericValue": 776
       },
       {
         "id": "5",
-        "title": "U2 (U2 360\u00b0)",
+        "title": "U2 (U2 360°)",
         "displayValue": "$736 M",
         "numericValue": 736
       },
       {
         "id": "6",
-        "title": "BEYONC\u00c9 (RENAISSANCE)",
+        "title": "BEYONCÉ (RENAISSANCE)",
         "displayValue": "$579 M",
         "numericValue": 579
       }
@@ -1388,22 +1388,22 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Eiffel Tower",
-        "displayValue": "330 m",
-        "numericValue": 330.0
+        "id": "6",
+        "title": "Jeddah Tower (under construction)",
+        "displayValue": "1,000 m",
+        "numericValue": 1000
       },
       {
         "id": "2",
         "title": "Empire State Building",
         "displayValue": "381 m",
-        "numericValue": 381.0
+        "numericValue": 381
       },
       {
-        "id": "3",
-        "title": "Statue of Liberty (with pedestal)",
-        "displayValue": "93 m",
-        "numericValue": 93.0
+        "id": "1",
+        "title": "Eiffel Tower",
+        "displayValue": "330 m",
+        "numericValue": 330
       },
       {
         "id": "4",
@@ -1412,16 +1412,16 @@
         "numericValue": 138.5
       },
       {
+        "id": "3",
+        "title": "Statue of Liberty (with pedestal)",
+        "displayValue": "93 m",
+        "numericValue": 93
+      },
+      {
         "id": "5",
         "title": "Minaret of Jam",
         "displayValue": "65 m",
-        "numericValue": 65.0
-      },
-      {
-        "id": "6",
-        "title": "Jeddah Tower (under construction)",
-        "displayValue": "1,000 m",
-        "numericValue": 1000.0
+        "numericValue": 65
       }
     ]
   },
@@ -1434,10 +1434,22 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
+        "id": "3",
+        "title": "Bugatti Chiron Super Sport",
+        "displayValue": "490.48 km/h",
+        "numericValue": 490.48
+      },
+      {
         "id": "1",
         "title": "Cheetah",
         "displayValue": "120 km/h",
-        "numericValue": 120.0
+        "numericValue": 120
+      },
+      {
+        "id": "5",
+        "title": "Pronghorn Antelope",
+        "displayValue": "88.5 km/h",
+        "numericValue": 88.5
       },
       {
         "id": "2",
@@ -1446,22 +1458,10 @@
         "numericValue": 44.72
       },
       {
-        "id": "3",
-        "title": "Bugatti Chiron Super Sport",
-        "displayValue": "490.48 km/h",
-        "numericValue": 490.48
-      },
-      {
         "id": "4",
         "title": "Black Mamba",
         "displayValue": "19 km/h",
-        "numericValue": 19.0
-      },
-      {
-        "id": "5",
-        "title": "Pronghorn Antelope",
-        "displayValue": "88.5 km/h",
-        "numericValue": 88.5
+        "numericValue": 19
       },
       {
         "id": "6",
@@ -1483,37 +1483,37 @@
         "id": "1",
         "title": "Avatar (2009)",
         "displayValue": "$2,923M",
-        "numericValue": 2923.0
-      },
-      {
-        "id": "2",
-        "title": "Titanic (1997)",
-        "displayValue": "$2,264M",
-        "numericValue": 2264.0
-      },
-      {
-        "id": "3",
-        "title": "The Avengers (2012)",
-        "displayValue": "$1,520M",
-        "numericValue": 1520.0
+        "numericValue": 2923
       },
       {
         "id": "4",
         "title": "Avengers: Endgame (2019)",
         "displayValue": "$2,799M",
-        "numericValue": 2799.0
+        "numericValue": 2799
+      },
+      {
+        "id": "2",
+        "title": "Titanic (1997)",
+        "displayValue": "$2,264M",
+        "numericValue": 2264
+      },
+      {
+        "id": "3",
+        "title": "The Avengers (2012)",
+        "displayValue": "$1,520M",
+        "numericValue": 1520
       },
       {
         "id": "5",
         "title": "The Battle of Lake Changjin",
         "displayValue": "$913M",
-        "numericValue": 913.0
+        "numericValue": 913
       },
       {
         "id": "6",
         "title": "Wolf Warrior 2",
         "displayValue": "$870M",
-        "numericValue": 870.0
+        "numericValue": 870
       }
     ]
   },
@@ -1526,40 +1526,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Water (at sea level)",
-        "displayValue": "100 \u00b0C",
-        "numericValue": 100.0
-      },
-      {
-        "id": "2",
-        "title": "Water (at Mt. Everest summit)",
-        "displayValue": "68 \u00b0C (at 8,848m)",
-        "numericValue": 68.0
-      },
-      {
-        "id": "3",
-        "title": "Ethanol",
-        "displayValue": "78.37 \u00b0C",
-        "numericValue": 78.37
-      },
-      {
-        "id": "4",
-        "title": "Liquid Nitrogen",
-        "displayValue": "-195.79 \u00b0C",
-        "numericValue": -195.79
+        "id": "6",
+        "title": "Rhenium",
+        "displayValue": "5,596 °C",
+        "numericValue": 5596
       },
       {
         "id": "5",
         "title": "Gallium",
-        "displayValue": "2,229 \u00b0C",
-        "numericValue": 2229.0
+        "displayValue": "2,229 °C",
+        "numericValue": 2229
       },
       {
-        "id": "6",
-        "title": "Rhenium",
-        "displayValue": "5,596 \u00b0C",
-        "numericValue": 5596.0
+        "id": "1",
+        "title": "Water (at sea level)",
+        "displayValue": "100 °C",
+        "numericValue": 100
+      },
+      {
+        "id": "3",
+        "title": "Ethanol",
+        "displayValue": "78.37 °C",
+        "numericValue": 78.37
+      },
+      {
+        "id": "2",
+        "title": "Water (at Mt. Everest summit)",
+        "displayValue": "68 °C (at 8,848m)",
+        "numericValue": 68
+      },
+      {
+        "id": "4",
+        "title": "Liquid Nitrogen",
+        "displayValue": "-195.79 °C",
+        "numericValue": -195.79
       }
     ]
   },
@@ -1572,40 +1572,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Mayfly (Adult)",
-        "displayValue": "0.003 years (24 hours)",
-        "numericValue": 0.003
-      },
-      {
-        "id": "2",
-        "title": "Galapagos Tortoise",
-        "displayValue": "120 years",
-        "numericValue": 120.0
+        "id": "5",
+        "title": "Ocean Quahog Clam",
+        "displayValue": "507 years",
+        "numericValue": 507
       },
       {
         "id": "3",
         "title": "Bowhead Whale",
         "displayValue": "200 years",
-        "numericValue": 200.0
+        "numericValue": 200
+      },
+      {
+        "id": "2",
+        "title": "Galapagos Tortoise",
+        "displayValue": "120 years",
+        "numericValue": 120
       },
       {
         "id": "4",
         "title": "Average Human (Global)",
         "displayValue": "73 years",
-        "numericValue": 73.0
-      },
-      {
-        "id": "5",
-        "title": "Ocean Quahog Clam",
-        "displayValue": "507 years",
-        "numericValue": 507.0
+        "numericValue": 73
       },
       {
         "id": "6",
         "title": "Olme Salamander",
         "displayValue": "68 years",
-        "numericValue": 68.0
+        "numericValue": 68
+      },
+      {
+        "id": "1",
+        "title": "Mayfly (Adult)",
+        "displayValue": "0.003 years (24 hours)",
+        "numericValue": 0.003
       }
     ]
   },
@@ -1618,40 +1618,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Grand Canyon",
-        "displayValue": "1,857 m",
-        "numericValue": 1857.0
-      },
-      {
-        "id": "2",
-        "title": "Lake Baikal",
-        "displayValue": "1,642 m",
-        "numericValue": 1642.0
+        "id": "4",
+        "title": "Kola Superdeep Borehole",
+        "displayValue": "12,262 m",
+        "numericValue": 12262
       },
       {
         "id": "3",
         "title": "Challenger Deep",
         "displayValue": "10,994 m",
-        "numericValue": 10994.0
-      },
-      {
-        "id": "4",
-        "title": "Kola Superdeep Borehole",
-        "displayValue": "12,262 m",
-        "numericValue": 12262.0
-      },
-      {
-        "id": "5",
-        "title": "Veryovkina Cave",
-        "displayValue": "2,212 m",
-        "numericValue": 2212.0
+        "numericValue": 10994
       },
       {
         "id": "6",
         "title": "Milwaukee Deep",
         "displayValue": "8,376 m",
-        "numericValue": 8376.0
+        "numericValue": 8376
+      },
+      {
+        "id": "5",
+        "title": "Veryovkina Cave",
+        "displayValue": "2,212 m",
+        "numericValue": 2212
+      },
+      {
+        "id": "1",
+        "title": "Grand Canyon",
+        "displayValue": "1,857 m",
+        "numericValue": 1857
+      },
+      {
+        "id": "2",
+        "title": "Lake Baikal",
+        "displayValue": "1,642 m",
+        "numericValue": 1642
       }
     ]
   },
@@ -1667,37 +1667,37 @@
         "id": "1",
         "title": "Nile River",
         "displayValue": "6,650 km",
-        "numericValue": 6650.0
+        "numericValue": 6650
       },
       {
         "id": "2",
         "title": "Amazon River",
         "displayValue": "6,575 km",
-        "numericValue": 6575.0
+        "numericValue": 6575
       },
       {
         "id": "3",
         "title": "Yangtze River",
         "displayValue": "6,300 km",
-        "numericValue": 6300.0
+        "numericValue": 6300
       },
       {
         "id": "4",
         "title": "Mississippi River",
         "displayValue": "6,275 km",
-        "numericValue": 6275.0
+        "numericValue": 6275
       },
       {
         "id": "5",
         "title": "Yenisey River",
         "displayValue": "5,539 km",
-        "numericValue": 5539.0
+        "numericValue": 5539
       },
       {
         "id": "6",
         "title": "Yellow River (Huang He)",
         "displayValue": "5,464 km",
-        "numericValue": 5464.0
+        "numericValue": 5464
       }
     ]
   },
@@ -1710,40 +1710,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Big Mac",
-        "displayValue": "563 kcal",
-        "numericValue": 563.0
-      },
-      {
-        "id": "2",
-        "title": "Avocado (Whole Medium)",
-        "displayValue": "240 kcal",
-        "numericValue": 240.0
-      },
-      {
-        "id": "3",
-        "title": "Stick of Butter (113g)",
-        "displayValue": "810 kcal",
-        "numericValue": 810.0
-      },
-      {
         "id": "4",
         "title": "Recommended Daily Adult Male Intake",
         "displayValue": "2,500 kcal",
-        "numericValue": 2500.0
+        "numericValue": 2500
       },
       {
         "id": "5",
         "title": "Durian Fruit (Whole Medium)",
         "displayValue": "1,350 kcal",
-        "numericValue": 1350.0
+        "numericValue": 1350
+      },
+      {
+        "id": "3",
+        "title": "Stick of Butter (113g)",
+        "displayValue": "810 kcal",
+        "numericValue": 810
       },
       {
         "id": "6",
         "title": "Pemmican (100g Bar)",
         "displayValue": "575 kcal",
-        "numericValue": 575.0
+        "numericValue": 575
+      },
+      {
+        "id": "1",
+        "title": "Big Mac",
+        "displayValue": "563 kcal",
+        "numericValue": 563
+      },
+      {
+        "id": "2",
+        "title": "Avocado (Whole Medium)",
+        "displayValue": "240 kcal",
+        "numericValue": 240
       }
     ]
   },
@@ -1756,16 +1756,22 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Space Shuttle Orbiting Earth",
-        "displayValue": "7.8 km/s",
-        "numericValue": 7.8
+        "id": "5",
+        "title": "Parker Solar Probe (Peak Heliocentric)",
+        "displayValue": "176.0 km/s",
+        "numericValue": 176
       },
       {
         "id": "2",
         "title": "Voyager 1",
         "displayValue": "17.0 km/s",
-        "numericValue": 17.0
+        "numericValue": 17
+      },
+      {
+        "id": "6",
+        "title": "New Horizons (Pluto Flyby)",
+        "displayValue": "13.78 km/s",
+        "numericValue": 13.78
       },
       {
         "id": "3",
@@ -1780,16 +1786,10 @@
         "numericValue": 11.08
       },
       {
-        "id": "5",
-        "title": "Parker Solar Probe (Peak Heliocentric)",
-        "displayValue": "176.0 km/s",
-        "numericValue": 176.0
-      },
-      {
-        "id": "6",
-        "title": "New Horizons (Pluto Flyby)",
-        "displayValue": "13.78 km/s",
-        "numericValue": 13.78
+        "id": "1",
+        "title": "Space Shuttle Orbiting Earth",
+        "displayValue": "7.8 km/s",
+        "numericValue": 7.8
       }
     ]
   },
@@ -1802,40 +1802,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Manhattan",
-        "displayValue": "1.63 Million",
-        "numericValue": 1630000.0
-      },
-      {
-        "id": "2",
-        "title": "Greenland",
-        "displayValue": "56,600",
-        "numericValue": 56600.0
-      },
-      {
         "id": "3",
         "title": "Java",
         "displayValue": "151.6 Million",
-        "numericValue": 151600000.0
+        "numericValue": 151600000
+      },
+      {
+        "id": "1",
+        "title": "Manhattan",
+        "displayValue": "1.63 Million",
+        "numericValue": 1630000
       },
       {
         "id": "4",
         "title": "Iceland",
         "displayValue": "388,000",
-        "numericValue": 388000.0
+        "numericValue": 388000
+      },
+      {
+        "id": "2",
+        "title": "Greenland",
+        "displayValue": "56,600",
+        "numericValue": 56600
       },
       {
         "id": "5",
         "title": "Tristan da Cunha",
         "displayValue": "238",
-        "numericValue": 238.0
+        "numericValue": 238
       },
       {
         "id": "6",
         "title": "Pitcairn Island",
         "displayValue": "47",
-        "numericValue": 47.0
+        "numericValue": 47
       }
     ]
   },
@@ -1848,40 +1848,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Standard Toilet Flush",
-        "displayValue": "6 Liters",
-        "numericValue": 6.0
-      },
-      {
-        "id": "2",
-        "title": "Average 10-Minute Shower",
-        "displayValue": "75 Liters",
-        "numericValue": 75.0
-      },
-      {
-        "id": "3",
-        "title": "Daily Per Capita Household Water Use (US)",
-        "displayValue": "300 Liters",
-        "numericValue": 300.0
+        "id": "6",
+        "title": "Olympic Swimming Pool Volume",
+        "displayValue": "2,500,000 Liters",
+        "numericValue": 2500000
       },
       {
         "id": "4",
         "title": "Production of 1 Hamburger Patty (150g)",
         "displayValue": "2,250 Liters",
-        "numericValue": 2250.0
+        "numericValue": 2250
+      },
+      {
+        "id": "3",
+        "title": "Daily Per Capita Household Water Use (US)",
+        "displayValue": "300 Liters",
+        "numericValue": 300
       },
       {
         "id": "5",
         "title": "Production of 1 Cup of Coffee (125ml)",
         "displayValue": "140 Liters",
-        "numericValue": 140.0
+        "numericValue": 140
       },
       {
-        "id": "6",
-        "title": "Olympic Swimming Pool Volume",
-        "displayValue": "2,500,000 Liters",
-        "numericValue": 2500000.0
+        "id": "2",
+        "title": "Average 10-Minute Shower",
+        "displayValue": "75 Liters",
+        "numericValue": 75
+      },
+      {
+        "id": "1",
+        "title": "Standard Toilet Flush",
+        "displayValue": "6 Liters",
+        "numericValue": 6
       }
     ]
   },
@@ -1894,34 +1894,34 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "African Bush Elephant",
-        "displayValue": "6,000 kg",
-        "numericValue": 6000.0
-      },
-      {
         "id": "2",
         "title": "Blue Whale",
         "displayValue": "150,000 kg",
-        "numericValue": 150000.0
+        "numericValue": 150000
       },
       {
-        "id": "3",
-        "title": "Hippopotamus",
-        "displayValue": "1,500 kg",
-        "numericValue": 1500.0
+        "id": "1",
+        "title": "African Bush Elephant",
+        "displayValue": "6,000 kg",
+        "numericValue": 6000
       },
       {
         "id": "4",
         "title": "White Rhinoceros",
         "displayValue": "2,300 kg",
-        "numericValue": 2300.0
+        "numericValue": 2300
+      },
+      {
+        "id": "3",
+        "title": "Hippopotamus",
+        "displayValue": "1,500 kg",
+        "numericValue": 1500
       },
       {
         "id": "5",
         "title": "Sunda Pangolin",
         "displayValue": "8 kg",
-        "numericValue": 8.0
+        "numericValue": 8
       },
       {
         "id": "6",
@@ -1940,40 +1940,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Earth",
-        "displayValue": "15 \u00b0C",
-        "numericValue": 15.0
-      },
-      {
-        "id": "2",
-        "title": "Mars",
-        "displayValue": "-62 \u00b0C",
-        "numericValue": -62.0
-      },
-      {
         "id": "3",
         "title": "Venus",
-        "displayValue": "464 \u00b0C",
-        "numericValue": 464.0
+        "displayValue": "464 °C",
+        "numericValue": 464
       },
       {
         "id": "4",
         "title": "Mercury (Daytime)",
-        "displayValue": "430 \u00b0C (Day)",
-        "numericValue": 430.0
+        "displayValue": "430 °C (Day)",
+        "numericValue": 430
+      },
+      {
+        "id": "1",
+        "title": "Earth",
+        "displayValue": "15 °C",
+        "numericValue": 15
+      },
+      {
+        "id": "2",
+        "title": "Mars",
+        "displayValue": "-62 °C",
+        "numericValue": -62
       },
       {
         "id": "5",
         "title": "Titan (Saturn's Moon)",
-        "displayValue": "-179 \u00b0C",
-        "numericValue": -179.0
+        "displayValue": "-179 °C",
+        "numericValue": -179
       },
       {
         "id": "6",
         "title": "Triton (Neptune's Moon)",
-        "displayValue": "-235 \u00b0C",
-        "numericValue": -235.0
+        "displayValue": "-235 °C",
+        "numericValue": -235
       }
     ]
   },
@@ -1988,38 +1988,38 @@
       {
         "id": "1",
         "title": "Human Hair Strand Width",
-        "displayValue": "70 \u03bcm",
-        "numericValue": 70.0
+        "displayValue": "70 μm",
+        "numericValue": 70
       },
       {
         "id": "2",
         "title": "Human Red Blood Cell",
-        "displayValue": "8 \u03bcm",
-        "numericValue": 8.0
-      },
-      {
-        "id": "3",
-        "title": "E. coli Bacterium",
-        "displayValue": "2 \u03bcm",
-        "numericValue": 2.0
-      },
-      {
-        "id": "4",
-        "title": "SARS-CoV-2 Virus Particle",
-        "displayValue": "0.1 \u03bcm",
-        "numericValue": 0.1
+        "displayValue": "8 μm",
+        "numericValue": 8
       },
       {
         "id": "5",
         "title": "PM2.5 Airborne Particulate",
-        "displayValue": "2.5 \u03bcm",
+        "displayValue": "2.5 μm",
         "numericValue": 2.5
+      },
+      {
+        "id": "3",
+        "title": "E. coli Bacterium",
+        "displayValue": "2 μm",
+        "numericValue": 2
       },
       {
         "id": "6",
         "title": "Mycoplasma Genitalium Cell",
-        "displayValue": "0.3 \u03bcm",
+        "displayValue": "0.3 μm",
         "numericValue": 0.3
+      },
+      {
+        "id": "4",
+        "title": "SARS-CoV-2 Virus Particle",
+        "displayValue": "0.1 μm",
+        "numericValue": 0.1
       }
     ]
   },
@@ -2032,40 +2032,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Brooklyn Bridge",
-        "displayValue": "1883 AD",
-        "numericValue": 1883.0
-      },
-      {
         "id": "2",
         "title": "Golden Gate Bridge",
         "displayValue": "1937 AD",
-        "numericValue": 1937.0
+        "numericValue": 1937
       },
       {
         "id": "3",
         "title": "Tower Bridge (London)",
         "displayValue": "1894 AD",
-        "numericValue": 1894.0
+        "numericValue": 1894
+      },
+      {
+        "id": "1",
+        "title": "Brooklyn Bridge",
+        "displayValue": "1883 AD",
+        "numericValue": 1883
       },
       {
         "id": "4",
         "title": "Ponte Vecchio",
         "displayValue": "1345 AD",
-        "numericValue": 1345.0
+        "numericValue": 1345
       },
       {
         "id": "5",
         "title": "Anji Bridge",
         "displayValue": "605 AD",
-        "numericValue": 605.0
+        "numericValue": 605
       },
       {
         "id": "6",
         "title": "Caravan Bridge",
         "displayValue": "850 BC",
-        "numericValue": -850.0
+        "numericValue": -850
       }
     ]
   },
@@ -2078,28 +2078,28 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
+        "id": "3",
+        "title": "1 Year of Driving Average Gasoline Car",
+        "displayValue": "4,600 kg",
+        "numericValue": 4600
+      },
+      {
         "id": "1",
         "title": "Roundtrip Flight: London to New York",
         "displayValue": "986 kg",
-        "numericValue": 986.0
+        "numericValue": 986
+      },
+      {
+        "id": "4",
+        "title": "1 Pair of Leather Shoes",
+        "displayValue": "14 kg",
+        "numericValue": 14
       },
       {
         "id": "2",
         "title": "1 Beef Steak (8 oz / 225g)",
         "displayValue": "7.7 kg",
         "numericValue": 7.7
-      },
-      {
-        "id": "3",
-        "title": "1 Year of Driving Average Gasoline Car",
-        "displayValue": "4,600 kg",
-        "numericValue": 4600.0
-      },
-      {
-        "id": "4",
-        "title": "1 Pair of Leather Shoes",
-        "displayValue": "14 kg",
-        "numericValue": 14.0
       },
       {
         "id": "5",
@@ -2127,37 +2127,37 @@
         "id": "1",
         "title": "The Bible",
         "displayValue": "5,000 Million",
-        "numericValue": 5000.0
-      },
-      {
-        "id": "2",
-        "title": "Don Quixote",
-        "displayValue": "500 Million",
-        "numericValue": 500.0
-      },
-      {
-        "id": "3",
-        "title": "Harry Potter and the Philosopher's Stone",
-        "displayValue": "120 Million",
-        "numericValue": 120.0
-      },
-      {
-        "id": "4",
-        "title": "The Lord of the Rings (Trilogy Total)",
-        "displayValue": "150 Million",
-        "numericValue": 150.0
-      },
-      {
-        "id": "5",
-        "title": "The Little Prince (Le Petit Prince)",
-        "displayValue": "200 Million",
-        "numericValue": 200.0
+        "numericValue": 5000
       },
       {
         "id": "6",
         "title": "Xinhua Dictionary",
         "displayValue": "567 Million",
-        "numericValue": 567.0
+        "numericValue": 567
+      },
+      {
+        "id": "2",
+        "title": "Don Quixote",
+        "displayValue": "500 Million",
+        "numericValue": 500
+      },
+      {
+        "id": "5",
+        "title": "The Little Prince (Le Petit Prince)",
+        "displayValue": "200 Million",
+        "numericValue": 200
+      },
+      {
+        "id": "4",
+        "title": "The Lord of the Rings (Trilogy Total)",
+        "displayValue": "150 Million",
+        "numericValue": 150
+      },
+      {
+        "id": "3",
+        "title": "Harry Potter and the Philosopher's Stone",
+        "displayValue": "120 Million",
+        "numericValue": 120
       }
     ]
   },
@@ -2170,16 +2170,10 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Wandering Albatross",
-        "displayValue": "3.5 m",
-        "numericValue": 3.5
-      },
-      {
-        "id": "2",
-        "title": "Boeing 747-8",
-        "displayValue": "68.4 m",
-        "numericValue": 68.4
+        "id": "6",
+        "title": "Scales Composites Stratolaunch",
+        "displayValue": "117.0 m",
+        "numericValue": 117
       },
       {
         "id": "3",
@@ -2188,22 +2182,28 @@
         "numericValue": 79.75
       },
       {
-        "id": "4",
-        "title": "California Condor",
-        "displayValue": "2.9 m",
-        "numericValue": 2.9
+        "id": "2",
+        "title": "Boeing 747-8",
+        "displayValue": "68.4 m",
+        "numericValue": 68.4
       },
       {
         "id": "5",
         "title": "Quetzalcoatlus northropi (Pterosaur)",
         "displayValue": "11.0 m",
-        "numericValue": 11.0
+        "numericValue": 11
       },
       {
-        "id": "6",
-        "title": "Scales Composites Stratolaunch",
-        "displayValue": "117.0 m",
-        "numericValue": 117.0
+        "id": "1",
+        "title": "Wandering Albatross",
+        "displayValue": "3.5 m",
+        "numericValue": 3.5
+      },
+      {
+        "id": "4",
+        "title": "California Condor",
+        "displayValue": "2.9 m",
+        "numericValue": 2.9
       }
     ]
   },
@@ -2219,37 +2219,37 @@
         "id": "1",
         "title": "La Paz (Bolivia)",
         "displayValue": "3,640 m",
-        "numericValue": 3640.0
+        "numericValue": 3640
       },
       {
         "id": "2",
         "title": "Quito (Ecuador)",
         "displayValue": "2,850 m",
-        "numericValue": 2850.0
-      },
-      {
-        "id": "3",
-        "title": "Mexico City (Mexico)",
-        "displayValue": "2,240 m",
-        "numericValue": 2240.0
-      },
-      {
-        "id": "4",
-        "title": "Amsterdam (Netherlands)",
-        "displayValue": "-2 m",
-        "numericValue": -2.0
-      },
-      {
-        "id": "5",
-        "title": "Thimphu (Bhutan)",
-        "displayValue": "2,320 m",
-        "numericValue": 2320.0
+        "numericValue": 2850
       },
       {
         "id": "6",
         "title": "Addis Ababa (Ethiopia)",
         "displayValue": "2,355 m",
-        "numericValue": 2355.0
+        "numericValue": 2355
+      },
+      {
+        "id": "5",
+        "title": "Thimphu (Bhutan)",
+        "displayValue": "2,320 m",
+        "numericValue": 2320
+      },
+      {
+        "id": "3",
+        "title": "Mexico City (Mexico)",
+        "displayValue": "2,240 m",
+        "numericValue": 2240
+      },
+      {
+        "id": "4",
+        "title": "Amsterdam (Netherlands)",
+        "displayValue": "-2 m",
+        "numericValue": -2
       }
     ]
   },
@@ -2262,40 +2262,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Mount St. Helens (1980)",
-        "displayValue": "1.3 km\u00b3",
-        "numericValue": 1.3
-      },
-      {
-        "id": "2",
-        "title": "Mount Vesuvius (79 AD)",
-        "displayValue": "3.3 km\u00b3",
-        "numericValue": 3.3
-      },
-      {
-        "id": "3",
-        "title": "Krakatoa (1883)",
-        "displayValue": "25 km\u00b3",
-        "numericValue": 25.0
-      },
-      {
-        "id": "4",
-        "title": "Mount Pinatubo (1991)",
-        "displayValue": "10 km\u00b3",
-        "numericValue": 10.0
+        "id": "6",
+        "title": "Lake Toba Supereruption (74,000 BP)",
+        "displayValue": "2,800 km³",
+        "numericValue": 2800
       },
       {
         "id": "5",
         "title": "Mount Tambora (1815)",
-        "displayValue": "175 km\u00b3",
-        "numericValue": 175.0
+        "displayValue": "175 km³",
+        "numericValue": 175
       },
       {
-        "id": "6",
-        "title": "Lake Toba Supereruption (74,000 BP)",
-        "displayValue": "2,800 km\u00b3",
-        "numericValue": 2800.0
+        "id": "3",
+        "title": "Krakatoa (1883)",
+        "displayValue": "25 km³",
+        "numericValue": 25
+      },
+      {
+        "id": "4",
+        "title": "Mount Pinatubo (1991)",
+        "displayValue": "10 km³",
+        "numericValue": 10
+      },
+      {
+        "id": "2",
+        "title": "Mount Vesuvius (79 AD)",
+        "displayValue": "3.3 km³",
+        "numericValue": 3.3
+      },
+      {
+        "id": "1",
+        "title": "Mount St. Helens (1980)",
+        "displayValue": "1.3 km³",
+        "numericValue": 1.3
       }
     ]
   },
@@ -2308,40 +2308,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "All Ants on Earth Combined",
-        "displayValue": "12,000,000 tons",
-        "numericValue": 12000000.0
-      },
-      {
-        "id": "2",
-        "title": "Great Pyramid of Giza (Stone Mass)",
-        "displayValue": "6,000,000 tons",
-        "numericValue": 6000000.0
-      },
-      {
         "id": "3",
         "title": "All Humans on Earth Combined",
         "displayValue": "390,000,000 tons",
-        "numericValue": 390000000.0
-      },
-      {
-        "id": "4",
-        "title": "International Space Station",
-        "displayValue": "450 tons",
-        "numericValue": 450.0
-      },
-      {
-        "id": "5",
-        "title": "Pando Aspen Grove Root System",
-        "displayValue": "6,000 tons",
-        "numericValue": 6000.0
+        "numericValue": 390000000
       },
       {
         "id": "6",
         "title": "Three Gorges Dam Concrete Mass",
         "displayValue": "65,500,000 tons",
-        "numericValue": 65500000.0
+        "numericValue": 65500000
+      },
+      {
+        "id": "1",
+        "title": "All Ants on Earth Combined",
+        "displayValue": "12,000,000 tons",
+        "numericValue": 12000000
+      },
+      {
+        "id": "2",
+        "title": "Great Pyramid of Giza (Stone Mass)",
+        "displayValue": "6,000,000 tons",
+        "numericValue": 6000000
+      },
+      {
+        "id": "5",
+        "title": "Pando Aspen Grove Root System",
+        "displayValue": "6,000 tons",
+        "numericValue": 6000
+      },
+      {
+        "id": "4",
+        "title": "International Space Station",
+        "displayValue": "450 tons",
+        "numericValue": 450
       }
     ]
   },
@@ -2357,37 +2357,37 @@
         "id": "1",
         "title": "Bitcoin Mining Network (Global 1 Year)",
         "displayValue": "120,000 GWh",
-        "numericValue": 120000.0
+        "numericValue": 120000
       },
       {
         "id": "2",
         "title": "Iceland (Entire Nation 1 Year)",
         "displayValue": "19,000 GWh",
-        "numericValue": 19000.0
+        "numericValue": 19000
+      },
+      {
+        "id": "4",
+        "title": "Las Vegas Strip Casinos (1 Year)",
+        "displayValue": "8,000 GWh",
+        "numericValue": 8000
+      },
+      {
+        "id": "5",
+        "title": "CERN Large Hadron Collider (1 Year)",
+        "displayValue": "1,300 GWh",
+        "numericValue": 1300
+      },
+      {
+        "id": "6",
+        "title": "Liechtenstein (Entire Nation 1 Year)",
+        "displayValue": "400 GWh",
+        "numericValue": 400
       },
       {
         "id": "3",
         "title": "Average US Household (1 Year)",
         "displayValue": "0.0106 GWh",
         "numericValue": 0.0106
-      },
-      {
-        "id": "4",
-        "title": "Las Vegas Strip Casinos (1 Year)",
-        "displayValue": "8,000 GWh",
-        "numericValue": 8000.0
-      },
-      {
-        "id": "5",
-        "title": "CERN Large Hadron Collider (1 Year)",
-        "displayValue": "1,300 GWh",
-        "numericValue": 1300.0
-      },
-      {
-        "id": "6",
-        "title": "Liechtenstein (Entire Nation 1 Year)",
-        "displayValue": "400 GWh",
-        "numericValue": 400.0
       }
     ]
   },
@@ -2400,16 +2400,28 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
+        "id": "2",
+        "title": "Mona Lisa (Estimated Value)",
+        "displayValue": "$860M (Insurance Valuation)",
+        "numericValue": 860
+      },
+      {
         "id": "1",
         "title": "Salvator Mundi (Leonardo da Vinci)",
         "displayValue": "$450.3M",
         "numericValue": 450.3
       },
       {
-        "id": "2",
-        "title": "Mona Lisa (Estimated Value)",
-        "displayValue": "$860M (Insurance Valuation)",
-        "numericValue": 860.0
+        "id": "5",
+        "title": "Interchange (Willem de Kooning)",
+        "displayValue": "$300M",
+        "numericValue": 300
+      },
+      {
+        "id": "6",
+        "title": "Pendant portraits of Marten Soolmans and Oopjen Coppit (Rembrandt)",
+        "displayValue": "$180M",
+        "numericValue": 180
       },
       {
         "id": "3",
@@ -2422,18 +2434,6 @@
         "title": "The Scream (Edvard Munch)",
         "displayValue": "$119.9M",
         "numericValue": 119.9
-      },
-      {
-        "id": "5",
-        "title": "Interchange (Willem de Kooning)",
-        "displayValue": "$300M",
-        "numericValue": 300.0
-      },
-      {
-        "id": "6",
-        "title": "Pendant portraits of Marten Soolmans and Oopjen Coppit (Rembrandt)",
-        "displayValue": "$180M",
-        "numericValue": 180.0
       }
     ]
   },
@@ -2452,6 +2452,18 @@
         "numericValue": 18.75
       },
       {
+        "id": "5",
+        "title": "Auckland (AKL) to Doha (DOH)",
+        "displayValue": "17.67 Hours",
+        "numericValue": 17.67
+      },
+      {
+        "id": "6",
+        "title": "Houston (IAH) to Sydney (SYD)",
+        "displayValue": "17.58 Hours",
+        "numericValue": 17.58
+      },
+      {
         "id": "2",
         "title": "London (LHR) to Perth (PER)",
         "displayValue": "17.5 Hours",
@@ -2468,18 +2480,6 @@
         "title": "Paris (CDG) to Reunion Island (RUN)",
         "displayValue": "11.25 Hours",
         "numericValue": 11.25
-      },
-      {
-        "id": "5",
-        "title": "Auckland (AKL) to Doha (DOH)",
-        "displayValue": "17.67 Hours",
-        "numericValue": 17.67
-      },
-      {
-        "id": "6",
-        "title": "Houston (IAH) to Sydney (SYD)",
-        "displayValue": "17.58 Hours",
-        "numericValue": 17.58
       }
     ]
   },
@@ -2492,40 +2492,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Greenland Landmass",
-        "displayValue": "2,166,086 sq km",
-        "numericValue": 2166086.0
-      },
-      {
-        "id": "2",
-        "title": "Madagascar",
-        "displayValue": "587,041 sq km",
-        "numericValue": 587041.0
-      },
-      {
-        "id": "3",
-        "title": "Great Britain",
-        "displayValue": "209,331 sq km",
-        "numericValue": 209331.0
-      },
-      {
         "id": "4",
         "title": "Australia (Mainland)",
         "displayValue": "7,692,024 sq km (Continent)",
-        "numericValue": 7692024.0
+        "numericValue": 7692024
       },
       {
-        "id": "5",
-        "title": "Baffin Island",
-        "displayValue": "507,451 sq km",
-        "numericValue": 507451.0
+        "id": "1",
+        "title": "Greenland Landmass",
+        "displayValue": "2,166,086 sq km",
+        "numericValue": 2166086
       },
       {
         "id": "6",
         "title": "New Guinea",
         "displayValue": "785,753 sq km",
-        "numericValue": 785753.0
+        "numericValue": 785753
+      },
+      {
+        "id": "2",
+        "title": "Madagascar",
+        "displayValue": "587,041 sq km",
+        "numericValue": 587041
+      },
+      {
+        "id": "5",
+        "title": "Baffin Island",
+        "displayValue": "507,451 sq km",
+        "numericValue": 507451
+      },
+      {
+        "id": "3",
+        "title": "Great Britain",
+        "displayValue": "209,331 sq km",
+        "numericValue": 209331
       }
     ]
   },
@@ -2538,40 +2538,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "AA Rechargeable Battery",
-        "displayValue": "2,500 mAh",
-        "numericValue": 2500.0
-      },
-      {
-        "id": "2",
-        "title": "iPhone 15 Pro",
-        "displayValue": "3,274 mAh",
-        "numericValue": 3274.0
+        "id": "4",
+        "title": "Tesla Model 3 Battery Pack (350V equivalent)",
+        "displayValue": "230,000 mAh",
+        "numericValue": 230000
       },
       {
         "id": "3",
         "title": "iPad Pro 12.9-inch",
         "displayValue": "10,758 mAh",
-        "numericValue": 10758.0
-      },
-      {
-        "id": "4",
-        "title": "Tesla Model 3 Battery Pack (350V equivalent)",
-        "displayValue": "230,000 mAh",
-        "numericValue": 230000.0
-      },
-      {
-        "id": "5",
-        "title": "Apple Watch Series 9",
-        "displayValue": "308 mAh",
-        "numericValue": 308.0
+        "numericValue": 10758
       },
       {
         "id": "6",
         "title": "Nintendo Switch OLED",
         "displayValue": "4,310 mAh",
-        "numericValue": 4310.0
+        "numericValue": 4310
+      },
+      {
+        "id": "2",
+        "title": "iPhone 15 Pro",
+        "displayValue": "3,274 mAh",
+        "numericValue": 3274
+      },
+      {
+        "id": "1",
+        "title": "AA Rechargeable Battery",
+        "displayValue": "2,500 mAh",
+        "numericValue": 2500
+      },
+      {
+        "id": "5",
+        "title": "Apple Watch Series 9",
+        "displayValue": "308 mAh",
+        "numericValue": 308
       }
     ]
   },
@@ -2584,40 +2584,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Structural Steel",
-        "displayValue": "400 MPa",
-        "numericValue": 400.0
-      },
-      {
-        "id": "2",
-        "title": "Spider Dragline Silk",
-        "displayValue": "1,000 MPa",
-        "numericValue": 1000.0
-      },
-      {
-        "id": "3",
-        "title": "Kevlar 29",
-        "displayValue": "3,600 MPa",
-        "numericValue": 3600.0
-      },
-      {
-        "id": "4",
-        "title": "Human Tooth Enamel",
-        "displayValue": "10 MPa",
-        "numericValue": 10.0
-      },
-      {
         "id": "5",
         "title": "Carbon Nanotube (Single Wall)",
         "displayValue": "62,000 MPa",
-        "numericValue": 62000.0
+        "numericValue": 62000
       },
       {
         "id": "6",
         "title": "Limpet Tooth Structure",
         "displayValue": "4,900 MPa",
-        "numericValue": 4900.0
+        "numericValue": 4900
+      },
+      {
+        "id": "3",
+        "title": "Kevlar 29",
+        "displayValue": "3,600 MPa",
+        "numericValue": 3600
+      },
+      {
+        "id": "2",
+        "title": "Spider Dragline Silk",
+        "displayValue": "1,000 MPa",
+        "numericValue": 1000
+      },
+      {
+        "id": "1",
+        "title": "Structural Steel",
+        "displayValue": "400 MPa",
+        "numericValue": 400
+      },
+      {
+        "id": "4",
+        "title": "Human Tooth Enamel",
+        "displayValue": "10 MPa",
+        "numericValue": 10
       }
     ]
   },
@@ -2630,22 +2630,28 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Carbon-14",
-        "displayValue": "5,730 Years",
-        "numericValue": 5730.0
+        "id": "6",
+        "title": "Bismuth-209",
+        "displayValue": "19 Quintillion Years",
+        "numericValue": 19000000000000000000
       },
       {
         "id": "2",
         "title": "Uranium-238",
         "displayValue": "4.47 Billion Years",
-        "numericValue": 4468000000.0
+        "numericValue": 4468000000
       },
       {
         "id": "3",
         "title": "Plutonium-239",
         "displayValue": "24,110 Years",
-        "numericValue": 24110.0
+        "numericValue": 24110
+      },
+      {
+        "id": "1",
+        "title": "Carbon-14",
+        "displayValue": "5,730 Years",
+        "numericValue": 5730
       },
       {
         "id": "4",
@@ -2658,12 +2664,6 @@
         "title": "Polonium-210",
         "displayValue": "0.38 Years (138 Days)",
         "numericValue": 0.38
-      },
-      {
-        "id": "6",
-        "title": "Bismuth-209",
-        "displayValue": "19 Quintillion Years",
-        "numericValue": 1.9e+19
       }
     ]
   },
@@ -2679,37 +2679,37 @@
         "id": "1",
         "title": "Thriller (Michael Jackson)",
         "displayValue": "70 Million",
-        "numericValue": 70.0
+        "numericValue": 70
       },
       {
         "id": "2",
         "title": "Back in Black (AC/DC)",
         "displayValue": "50 Million",
-        "numericValue": 50.0
+        "numericValue": 50
       },
       {
         "id": "3",
         "title": "The Dark Side of the Moon (Pink Floyd)",
         "displayValue": "45 Million",
-        "numericValue": 45.0
-      },
-      {
-        "id": "4",
-        "title": "The Wall (Pink Floyd)",
-        "displayValue": "30 Million",
-        "numericValue": 30.0
-      },
-      {
-        "id": "5",
-        "title": "Come On Over (Shania Twain)",
-        "displayValue": "40 Million",
-        "numericValue": 40.0
+        "numericValue": 45
       },
       {
         "id": "6",
         "title": "Eagles Their Greatest Hits (1971-1975)",
         "displayValue": "44 Million",
-        "numericValue": 44.0
+        "numericValue": 44
+      },
+      {
+        "id": "5",
+        "title": "Come On Over (Shania Twain)",
+        "displayValue": "40 Million",
+        "numericValue": 40
+      },
+      {
+        "id": "4",
+        "title": "The Wall (Pink Floyd)",
+        "displayValue": "30 Million",
+        "numericValue": 30
       }
     ]
   },
@@ -2722,40 +2722,40 @@
     "bottomLabel": "LOWEST",
     "items": [
       {
-        "id": "1",
-        "title": "Coca-Cola Classic",
-        "displayValue": "39 grams",
-        "numericValue": 39.0
-      },
-      {
         "id": "2",
         "title": "Mountain Dew",
         "displayValue": "46 grams",
-        "numericValue": 46.0
+        "numericValue": 46
       },
       {
-        "id": "3",
-        "title": "100% Orange Juice",
-        "displayValue": "36 grams",
-        "numericValue": 36.0
+        "id": "1",
+        "title": "Coca-Cola Classic",
+        "displayValue": "39 grams",
+        "numericValue": 39
       },
       {
         "id": "4",
         "title": "Red Bull Energy Drink",
         "displayValue": "37 grams",
-        "numericValue": 37.0
+        "numericValue": 37
+      },
+      {
+        "id": "3",
+        "title": "100% Orange Juice",
+        "displayValue": "36 grams",
+        "numericValue": 36
       },
       {
         "id": "5",
         "title": "Whole Milk",
         "displayValue": "18 grams",
-        "numericValue": 18.0
+        "numericValue": 18
       },
       {
         "id": "6",
         "title": "Coconut Water (Unsweetened)",
         "displayValue": "14 grams",
-        "numericValue": 14.0
+        "numericValue": 14
       }
     ]
   }
