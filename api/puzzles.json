@@ -4138,5 +4138,1385 @@
         "numericValue": 2.58
       }
     ]
+  },
+  {
+    "id": 91,
+    "date": "2027-01-17",
+    "title": "U.S. National Park Sizes",
+    "unit": "Acres",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "0ae2bae1",
+        "title": "Yellowstone National Park",
+        "displayValue": "2,219,791 acres",
+        "numericValue": 2219791.0
+      },
+      {
+        "id": "2cc5b2c6",
+        "title": "Everglades National Park",
+        "displayValue": "1,508,939 acres",
+        "numericValue": 1508939.0
+      },
+      {
+        "id": "2f98d216",
+        "title": "Grand Canyon National Park",
+        "displayValue": "1,201,647 acres",
+        "numericValue": 1201647.0
+      },
+      {
+        "id": "0b315105",
+        "title": "Yosemite National Park",
+        "displayValue": "759,620 acres",
+        "numericValue": 759620.0
+      },
+      {
+        "id": "582df578",
+        "title": "North Cascades National Park",
+        "displayValue": "504,780 acres",
+        "numericValue": 504780.0
+      },
+      {
+        "id": "6dd36264",
+        "title": "Capitol Reef National Park",
+        "displayValue": "241,904 acres",
+        "numericValue": 241904.0
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "date": "2027-01-18",
+    "title": "Chemical Element Melting Points",
+    "unit": "Degrees Celsius",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "3df7c2c1",
+        "title": "Molybdenum",
+        "displayValue": "2,623 \u00b0C",
+        "numericValue": 2623.0
+      },
+      {
+        "id": "6776a722",
+        "title": "Iron",
+        "displayValue": "1,538 \u00b0C",
+        "numericValue": 1538.0
+      },
+      {
+        "id": "400782d3",
+        "title": "Copper",
+        "displayValue": "1,085 \u00b0C",
+        "numericValue": 1085.0
+      },
+      {
+        "id": "b5db4642",
+        "title": "Aluminum",
+        "displayValue": "660 \u00b0C",
+        "numericValue": 660.0
+      },
+      {
+        "id": "7590aa6c",
+        "title": "Tin",
+        "displayValue": "232 \u00b0C",
+        "numericValue": 232.0
+      },
+      {
+        "id": "b7c2f6b5",
+        "title": "Indium",
+        "displayValue": "157 \u00b0C",
+        "numericValue": 157.0
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "date": "2027-01-19",
+    "title": "Classic Board Game Launch Years",
+    "unit": "Commercial Release Year",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "4734b408",
+        "title": "Wingspan",
+        "displayValue": "Year 2019",
+        "numericValue": 2019.0
+      },
+      {
+        "id": "c9424d71",
+        "title": "Ticket to Ride",
+        "displayValue": "Year 2004",
+        "numericValue": 2004.0
+      },
+      {
+        "id": "64649307",
+        "title": "Settlers of Catan",
+        "displayValue": "Year 1995",
+        "numericValue": 1995.0
+      },
+      {
+        "id": "6e48562b",
+        "title": "Scattergories",
+        "displayValue": "Year 1988",
+        "numericValue": 1988.0
+      },
+      {
+        "id": "ff4a90e3",
+        "title": "Cosmic Encounter",
+        "displayValue": "Year 1977",
+        "numericValue": 1977.0
+      },
+      {
+        "id": "795f0fc2",
+        "title": "Yahtzee",
+        "displayValue": "Year 1956",
+        "numericValue": 1956.0
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "date": "2027-01-20",
+    "title": "Stellar Surface Temperatures",
+    "unit": "Kelvin",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "bfa8553f",
+        "title": "Rigel",
+        "displayValue": "12,100 K",
+        "numericValue": 12100.0
+      },
+      {
+        "id": "e91d0340",
+        "title": "Vega",
+        "displayValue": "9,602 K",
+        "numericValue": 9602.0
+      },
+      {
+        "id": "353d912d",
+        "title": "Altair",
+        "displayValue": "7,670 K",
+        "numericValue": 7670.0
+      },
+      {
+        "id": "1cf797fd",
+        "title": "The Sun",
+        "displayValue": "5,772 K",
+        "numericValue": 5772.0
+      },
+      {
+        "id": "0001ac74",
+        "title": "Betelgeuse",
+        "displayValue": "3,600 K",
+        "numericValue": 3600.0
+      },
+      {
+        "id": "48589f14",
+        "title": "Proxima Centauri",
+        "displayValue": "3,042 K",
+        "numericValue": 3042.0
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "date": "2027-01-21",
+    "title": "Produce Water Content",
+    "unit": "Percentage Water by Weight",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "8596410c",
+        "title": "Red Tomato",
+        "displayValue": "94.5% water",
+        "numericValue": 94.5
+      },
+      {
+        "id": "cd9fb9c2",
+        "title": "Strawberry",
+        "displayValue": "91.0% water",
+        "numericValue": 91.0
+      },
+      {
+        "id": "dcddc39e",
+        "title": "Pineapple",
+        "displayValue": "86.0% water",
+        "numericValue": 86.0
+      },
+      {
+        "id": "971b2ce7",
+        "title": "Sweet Potato",
+        "displayValue": "77.3% water",
+        "numericValue": 77.3
+      },
+      {
+        "id": "b7d2cd72",
+        "title": "Raw Taro",
+        "displayValue": "70.6% water",
+        "numericValue": 70.6
+      },
+      {
+        "id": "288f8aff",
+        "title": "Green Plantain",
+        "displayValue": "65.3% water",
+        "numericValue": 65.3
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "date": "2027-01-22",
+    "title": "Landmark Historical Treaties",
+    "unit": "Year Signed",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "b67bf9e3",
+        "title": "Treaty of Versailles",
+        "displayValue": "Year 1919",
+        "numericValue": 1919.0
+      },
+      {
+        "id": "56ab04df",
+        "title": "Treaty of Paris (American Revolution vs. Britain and France )",
+        "displayValue": "Year 1783",
+        "numericValue": 1783.0
+      },
+      {
+        "id": "85b5b015",
+        "title": "Peace of Westphalia",
+        "displayValue": "Year 1648",
+        "numericValue": 1648.0
+      },
+      {
+        "id": "23c3f753",
+        "title": "Treaty of Tordesillas",
+        "displayValue": "Year 1494",
+        "numericValue": 1494.0
+      },
+      {
+        "id": "5700751b",
+        "title": "Magna Carta",
+        "displayValue": "Year 1215",
+        "numericValue": 1215.0
+      },
+      {
+        "id": "7431d10a",
+        "title": "Treaty of Verdun",
+        "displayValue": "Year 843",
+        "numericValue": 843.0
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "date": "2027-01-23",
+    "title": "The Zero/Negative Trap: Liquid Freezing Points",
+    "unit": "Degrees Celsius at 1 atm",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "ba85eaab",
+        "title": "Pure Acetic Acid",
+        "displayValue": "16.6 \u00b0C",
+        "numericValue": 16.6
+      },
+      {
+        "id": "449d7907",
+        "title": "Benzene",
+        "displayValue": "5.5 \u00b0C",
+        "numericValue": 5.5
+      },
+      {
+        "id": "6546de2a",
+        "title": "Pure Water",
+        "displayValue": "0.0 \u00b0C",
+        "numericValue": 0.0
+      },
+      {
+        "id": "379e2856",
+        "title": "Seawater",
+        "displayValue": "-1.8 \u00b0C",
+        "numericValue": -1.8
+      },
+      {
+        "id": "bf72e739",
+        "title": "Mercury",
+        "displayValue": "-38.8 \u00b0C",
+        "numericValue": -38.8
+      },
+      {
+        "id": "5bca0cc7",
+        "title": "Ethanol",
+        "displayValue": "-114.1 \u00b0C",
+        "numericValue": -114.1
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "date": "2027-01-24",
+    "title": "U.S. Constitutional Amendments",
+    "unit": "Year Ratified",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "50be2e8d",
+        "title": "27th Amendment (Congressional Pay )",
+        "displayValue": "Year 1992",
+        "numericValue": 1992.0
+      },
+      {
+        "id": "0a1e41d3",
+        "title": "26th Amendment (Voting Age 18 )",
+        "displayValue": "Year 1971",
+        "numericValue": 1971.0
+      },
+      {
+        "id": "01a620dd",
+        "title": "21st Amendment (Repeal of Prohibition )",
+        "displayValue": "Year 1933",
+        "numericValue": 1933.0
+      },
+      {
+        "id": "7465626f",
+        "title": "19th Amendment (Women's Suffrage )",
+        "displayValue": "Year 1920",
+        "numericValue": 1920.0
+      },
+      {
+        "id": "61f07c13",
+        "title": "14th Amendment (Equal Protection )",
+        "displayValue": "Year 1868",
+        "numericValue": 1868.0
+      },
+      {
+        "id": "f71c2d80",
+        "title": "12th Amendment (Electoral College Reform )",
+        "displayValue": "Year 1804",
+        "numericValue": 1804.0
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "date": "2027-01-25",
+    "title": "U.S. Interstate Highway Lengths",
+    "unit": "Miles",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "8a7fbaa2",
+        "title": "Interstate 80",
+        "displayValue": "2,900 mi",
+        "numericValue": 2900.0
+      },
+      {
+        "id": "396bb1ad",
+        "title": "Interstate 40",
+        "displayValue": "2,557 mi",
+        "numericValue": 2557.0
+      },
+      {
+        "id": "5b0fbcb6",
+        "title": "Interstate 10",
+        "displayValue": "2,460 mi",
+        "numericValue": 2460.0
+      },
+      {
+        "id": "3810c5e2",
+        "title": "Interstate 95",
+        "displayValue": "1,920 mi",
+        "numericValue": 1920.0
+      },
+      {
+        "id": "d254d1f5",
+        "title": "Interstate 94",
+        "displayValue": "1,585 mi",
+        "numericValue": 1585.0
+      },
+      {
+        "id": "3ef12002",
+        "title": "Interstate 5",
+        "displayValue": "1,381 mi",
+        "numericValue": 1381.0
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "date": "2027-01-26",
+    "title": "Human Organ Weights",
+    "unit": "Grams in Average Adult",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1d6ed09f",
+        "title": "Adult Liver",
+        "displayValue": "1,500 g",
+        "numericValue": 1500.0
+      },
+      {
+        "id": "79475ca5",
+        "title": "Adult Brain",
+        "displayValue": "1,350 g",
+        "numericValue": 1350.0
+      },
+      {
+        "id": "52f348f8",
+        "title": "Adult Heart",
+        "displayValue": "300 g",
+        "numericValue": 300.0
+      },
+      {
+        "id": "80ede582",
+        "title": "Adult Spleen",
+        "displayValue": "150 g",
+        "numericValue": 150.0
+      },
+      {
+        "id": "f002e404",
+        "title": "Adult Pancreas",
+        "displayValue": "90 g",
+        "numericValue": 90.0
+      },
+      {
+        "id": "20ebde71",
+        "title": "Adult Thyroid Gland",
+        "displayValue": "25 g",
+        "numericValue": 25.0
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "date": "2027-01-27",
+    "title": "Major U.S. City Annual Rainfall",
+    "unit": "Inches per Year (1991-2020 Normal )",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "9dc23021",
+        "title": "New Orleans",
+        "displayValue": "63.4 in",
+        "numericValue": 63.4
+      },
+      {
+        "id": "8d903f98",
+        "title": "Houston",
+        "displayValue": "51.8 in",
+        "numericValue": 51.8
+      },
+      {
+        "id": "e8ab93b0",
+        "title": "Boston",
+        "displayValue": "43.6 in",
+        "numericValue": 43.6
+      },
+      {
+        "id": "7409b5af",
+        "title": "Seattle",
+        "displayValue": "39.3 in",
+        "numericValue": 39.3
+      },
+      {
+        "id": "645a925a",
+        "title": "Minneapolis",
+        "displayValue": "31.6 in",
+        "numericValue": 31.6
+      },
+      {
+        "id": "0dad873f",
+        "title": "Honolulu",
+        "displayValue": "16.4 in",
+        "numericValue": 16.4
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "date": "2027-01-28",
+    "title": "Planetary Space Probes",
+    "unit": "Launch Year",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "461dd142",
+        "title": "Europa Clipper",
+        "displayValue": "Year 2024",
+        "numericValue": 2024.0
+      },
+      {
+        "id": "99bf772a",
+        "title": "Perseverance Rover",
+        "displayValue": "Year 2020",
+        "numericValue": 2020.0
+      },
+      {
+        "id": "de8b702d",
+        "title": "New Horizons",
+        "displayValue": "Year 2006",
+        "numericValue": 2006.0
+      },
+      {
+        "id": "5c552682",
+        "title": "Cassini-Huygens",
+        "displayValue": "Year 1997",
+        "numericValue": 1997.0
+      },
+      {
+        "id": "e4e8f9ad",
+        "title": "Magellan",
+        "displayValue": "Year 1989",
+        "numericValue": 1989.0
+      },
+      {
+        "id": "f80af8f4",
+        "title": "Voyager 1",
+        "displayValue": "Year 1977",
+        "numericValue": 1977.0
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "date": "2027-01-29",
+    "title": "Iconic Landmarks Opening Years",
+    "unit": "Year Opened to Public",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "68fbfa46",
+        "title": "London Eye",
+        "displayValue": "Year 2000",
+        "numericValue": 2000.0
+      },
+      {
+        "id": "d84761df",
+        "title": "Sydney Opera House",
+        "displayValue": "Year 1973",
+        "numericValue": 1973.0
+      },
+      {
+        "id": "1229c310",
+        "title": "Atomium",
+        "displayValue": "Year 1958",
+        "numericValue": 1958.0
+      },
+      {
+        "id": "d8faef0b",
+        "title": "Golden Gate Bridge",
+        "displayValue": "Year 1937",
+        "numericValue": 1937.0
+      },
+      {
+        "id": "c3e4a935",
+        "title": "Hollywood Sign",
+        "displayValue": "Year 1923",
+        "numericValue": 1923.0
+      },
+      {
+        "id": "5d02bb2b",
+        "title": "Flatiron Building",
+        "displayValue": "Year 1902",
+        "numericValue": 1902.0
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "date": "2027-01-30",
+    "title": "The Money Illusion: Historic Goods Launch Prices",
+    "unit": "Nominal Launch Price in USD",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "abb6c28f",
+        "title": "Motorola DynaTAC 8000X",
+        "displayValue": "$3,995",
+        "numericValue": 3995.0
+      },
+      {
+        "id": "9ceac609",
+        "title": "Apple Macintosh 128K",
+        "displayValue": "$2,495",
+        "numericValue": 2495.0
+      },
+      {
+        "id": "708bb698",
+        "title": "IBM 5150 Personal Computer",
+        "displayValue": "$1,565",
+        "numericValue": 1565.0
+      },
+      {
+        "id": "15eb49d4",
+        "title": "Ford Model T Runabout",
+        "displayValue": "$825",
+        "numericValue": 825.0
+      },
+      {
+        "id": "1b8da410",
+        "title": "Original Apple iPhone (4GB )",
+        "displayValue": "$499",
+        "numericValue": 499.0
+      },
+      {
+        "id": "068176f6",
+        "title": "Polaroid SX-70 Camera",
+        "displayValue": "$180",
+        "numericValue": 180.0
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "date": "2027-01-31",
+    "title": "Metro and Subway Openings",
+    "unit": "Year Inaugurated",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1392c543",
+        "title": "Dubai Metro",
+        "displayValue": "Year 2009",
+        "numericValue": 2009.0
+      },
+      {
+        "id": "73229548",
+        "title": "Seoul Subway",
+        "displayValue": "Year 1974",
+        "numericValue": 1974.0
+      },
+      {
+        "id": "85247e9a",
+        "title": "Montreal Metro",
+        "displayValue": "Year 1966",
+        "numericValue": 1966.0
+      },
+      {
+        "id": "ce3af91c",
+        "title": "Moscow Metro",
+        "displayValue": "Year 1935",
+        "numericValue": 1935.0
+      },
+      {
+        "id": "ecc79eca",
+        "title": "Tokyo Subway (Ginza Line )",
+        "displayValue": "Year 1927",
+        "numericValue": 1927.0
+      },
+      {
+        "id": "d0060d02",
+        "title": "Paris M\u00e9tro",
+        "displayValue": "Year 1900",
+        "numericValue": 1900.0
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "date": "2027-02-01",
+    "title": "Masterpiece Painting Dates",
+    "unit": "Year Completed",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "4438647a",
+        "title": "Nighthawks (Edward Hopper )",
+        "displayValue": "Year 1942",
+        "numericValue": 1942.0
+      },
+      {
+        "id": "11224e0d",
+        "title": "The Persistence of Memory (Salvador Dal\u00ed )",
+        "displayValue": "Year 1931",
+        "numericValue": 1931.0
+      },
+      {
+        "id": "845dc12b",
+        "title": "Impression, Sunrise (Claude Monet )",
+        "displayValue": "Year 1872",
+        "numericValue": 1872.0
+      },
+      {
+        "id": "55878908",
+        "title": "The Raft of the Medusa (Th\u00e9odore G\u00e9ricault )",
+        "displayValue": "Year 1819",
+        "numericValue": 1819.0
+      },
+      {
+        "id": "b64cbf4f",
+        "title": "Girl with a Pearl Earring (Johannes Vermeer )",
+        "displayValue": "Year 1665",
+        "numericValue": 1665.0
+      },
+      {
+        "id": "cfadab31",
+        "title": "The Arnolfini Portrait (Jan van Eyck )",
+        "displayValue": "Year 1434",
+        "numericValue": 1434.0
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "date": "2027-02-02",
+    "title": "World Capitals by Latitude",
+    "unit": "Degrees Distance from Equator",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "a924e1b6",
+        "title": "Stockholm",
+        "displayValue": "59.33\u00b0 N",
+        "numericValue": 59.33
+      },
+      {
+        "id": "1a3fd39e",
+        "title": "London",
+        "displayValue": "51.51\u00b0 N",
+        "numericValue": 51.51
+      },
+      {
+        "id": "ac34acc4",
+        "title": "Wellington",
+        "displayValue": "41.29\u00b0 S",
+        "numericValue": 41.29
+      },
+      {
+        "id": "536fa16d",
+        "title": "Tokyo",
+        "displayValue": "35.68\u00b0 N",
+        "numericValue": 35.68
+      },
+      {
+        "id": "310e3fa6",
+        "title": "Mexico City",
+        "displayValue": "19.43\u00b0 N",
+        "numericValue": 19.43
+      },
+      {
+        "id": "6e5265d1",
+        "title": "Kuala Lumpur",
+        "displayValue": "3.14\u00b0 N",
+        "numericValue": 3.14
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "date": "2027-02-03",
+    "title": "Optical Refractive Indices",
+    "unit": "Refractive Index at 589 nm",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "5b356900",
+        "title": "Natural Diamond",
+        "displayValue": "n = 2.417",
+        "numericValue": 2.417
+      },
+      {
+        "id": "5667a1e5",
+        "title": "Cubic Zirconia",
+        "displayValue": "n = 2.150",
+        "numericValue": 2.15
+      },
+      {
+        "id": "ccdfe898",
+        "title": "Sapphire",
+        "displayValue": "n = 1.770",
+        "numericValue": 1.77
+      },
+      {
+        "id": "cc2da8f3",
+        "title": "Amber",
+        "displayValue": "n = 1.546",
+        "numericValue": 1.546
+      },
+      {
+        "id": "901f83eb",
+        "title": "Fused Quartz",
+        "displayValue": "n = 1.458",
+        "numericValue": 1.458
+      },
+      {
+        "id": "faa362aa",
+        "title": "Acetone",
+        "displayValue": "n = 1.359",
+        "numericValue": 1.359
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "date": "2027-02-04",
+    "title": "Summer Olympic Surface Lengths",
+    "unit": "Meters",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "de907247",
+        "title": "Field Hockey Pitch",
+        "displayValue": "91.40 m",
+        "numericValue": 91.4
+      },
+      {
+        "id": "f4930b2b",
+        "title": "Olympic Swimming Pool",
+        "displayValue": "50.00 m",
+        "numericValue": 50.0
+      },
+      {
+        "id": "0133e444",
+        "title": "FIBA Basketball Court",
+        "displayValue": "28.00 m",
+        "numericValue": 28.0
+      },
+      {
+        "id": "8a92a8cf",
+        "title": "Tennis Court",
+        "displayValue": "23.77 m",
+        "numericValue": 23.77
+      },
+      {
+        "id": "8913a18f",
+        "title": "Indoor Volleyball Court",
+        "displayValue": "18.00 m",
+        "numericValue": 18.0
+      },
+      {
+        "id": "22655284",
+        "title": "Badminton Court",
+        "displayValue": "13.40 m",
+        "numericValue": 13.4
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "date": "2027-02-05",
+    "title": "Landmark Science Books",
+    "unit": "First Publication Year",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "85f048f5",
+        "title": "A Brief History of Time (Stephen Hawking )",
+        "displayValue": "Year 1988",
+        "numericValue": 1988.0
+      },
+      {
+        "id": "99df3ee9",
+        "title": "The Structure of Scientific Revolutions (Thomas Kuhn )",
+        "displayValue": "Year 1962",
+        "numericValue": 1962.0
+      },
+      {
+        "id": "0c970f12",
+        "title": "Relativity: The Special and the General Theory (Albert Einstein )",
+        "displayValue": "Year 1916",
+        "numericValue": 1916.0
+      },
+      {
+        "id": "17de08a5",
+        "title": "On the Origin of Species (Charles Darwin )",
+        "displayValue": "Year 1859",
+        "numericValue": 1859.0
+      },
+      {
+        "id": "e83a1cc9",
+        "title": "Principia (Isaac Newton )",
+        "displayValue": "Year 1687",
+        "numericValue": 1687.0
+      },
+      {
+        "id": "f561fb18",
+        "title": "De revolutionibus orbium coelestium (Nicolaus Copernicus )",
+        "displayValue": "Year 1543",
+        "numericValue": 1543.0
+      }
+    ]
+  },
+  {
+    "id": 111,
+    "date": "2027-02-06",
+    "title": "The Time Capsule Sort: Surprising Origins",
+    "unit": "Year Founded or Established",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "c37b1a59",
+        "title": "Nintendo",
+        "displayValue": "Year 1889",
+        "numericValue": 1889.0
+      },
+      {
+        "id": "91eafba3",
+        "title": "Tiffany & Co.",
+        "displayValue": "Year 1837",
+        "numericValue": 1837.0
+      },
+      {
+        "id": "30e85328",
+        "title": "Bank of England",
+        "displayValue": "Year 1694",
+        "numericValue": 1694.0
+      },
+      {
+        "id": "6bd46791",
+        "title": "Harvard University",
+        "displayValue": "Year 1636",
+        "numericValue": 1636.0
+      },
+      {
+        "id": "5549183b",
+        "title": "Tenochtitlan (Aztec Capital )",
+        "displayValue": "Year 1325",
+        "numericValue": 1325.0
+      },
+      {
+        "id": "82e668eb",
+        "title": "University of Oxford",
+        "displayValue": "Year 1096",
+        "numericValue": 1096.0
+      }
+    ]
+  },
+  {
+    "id": 112,
+    "date": "2027-02-07",
+    "title": "Famous Mathematical Constants",
+    "unit": "Decimal Value",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "6ce4c850",
+        "title": "Tau (2\u03c0 )",
+        "displayValue": "6.2832",
+        "numericValue": 6.2832
+      },
+      {
+        "id": "d8215c28",
+        "title": "Pi (\u03c0 )",
+        "displayValue": "3.1416",
+        "numericValue": 3.1416
+      },
+      {
+        "id": "d57757a6",
+        "title": "Euler's Number (e )",
+        "displayValue": "2.7183",
+        "numericValue": 2.7183
+      },
+      {
+        "id": "785cb8f5",
+        "title": "Golden Ratio (\u03c6 )",
+        "displayValue": "1.6180",
+        "numericValue": 1.618
+      },
+      {
+        "id": "889d01d4",
+        "title": "Square Root of 2 (\u221a2 )",
+        "displayValue": "1.4142",
+        "numericValue": 1.4142
+      },
+      {
+        "id": "2858748a",
+        "title": "Euler-Mascheroni Constant (\u03b3 )",
+        "displayValue": "0.5772",
+        "numericValue": 0.5772
+      }
+    ]
+  },
+  {
+    "id": 113,
+    "date": "2027-02-08",
+    "title": "Fruit Potassium Content",
+    "unit": "Milligrams per 100g Raw",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "40643559",
+        "title": "Avocado",
+        "displayValue": "485 mg",
+        "numericValue": 485.0
+      },
+      {
+        "id": "fca46b80",
+        "title": "Jackfruit",
+        "displayValue": "448 mg",
+        "numericValue": 448.0
+      },
+      {
+        "id": "5536ecbf",
+        "title": "Guava",
+        "displayValue": "417 mg",
+        "numericValue": 417.0
+      },
+      {
+        "id": "9b21b9c8",
+        "title": "Banana",
+        "displayValue": "358 mg",
+        "numericValue": 358.0
+      },
+      {
+        "id": "036bf6ee",
+        "title": "Cantaloupe",
+        "displayValue": "267 mg",
+        "numericValue": 267.0
+      },
+      {
+        "id": "99629e0f",
+        "title": "Orange",
+        "displayValue": "181 mg",
+        "numericValue": 181.0
+      }
+    ]
+  },
+  {
+    "id": 114,
+    "date": "2027-02-09",
+    "title": "Speed of Sound in Media",
+    "unit": "Meters per Second",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1c763ee6",
+        "title": "Structural Steel",
+        "displayValue": "5,960 m/s",
+        "numericValue": 5960.0
+      },
+      {
+        "id": "f762e071",
+        "title": "Gold",
+        "displayValue": "3,240 m/s",
+        "numericValue": 3240.0
+      },
+      {
+        "id": "2f02cd9f",
+        "title": "Lead",
+        "displayValue": "1,210 m/s",
+        "numericValue": 1210.0
+      },
+      {
+        "id": "ba2aa30d",
+        "title": "Helium Gas (0 \u00b0C )",
+        "displayValue": "965 m/s",
+        "numericValue": 965.0
+      },
+      {
+        "id": "539b0f5a",
+        "title": "Dry Air (20 \u00b0C )",
+        "displayValue": "343 m/s",
+        "numericValue": 343.0
+      },
+      {
+        "id": "a5c5b832",
+        "title": "Vulcanized Rubber",
+        "displayValue": "54 m/s",
+        "numericValue": 54.0
+      }
+    ]
+  },
+  {
+    "id": 115,
+    "date": "2027-02-10",
+    "title": "Children's & YA Literary Classics",
+    "unit": "First Publication Year",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "050a4f9b",
+        "title": "The Hunger Games",
+        "displayValue": "Year 2008",
+        "numericValue": 2008.0
+      },
+      {
+        "id": "dd9bdaa3",
+        "title": "Harry Potter and the Philosopher's Stone",
+        "displayValue": "Year 1997",
+        "numericValue": 1997.0
+      },
+      {
+        "id": "bb52ee85",
+        "title": "Matilda",
+        "displayValue": "Year 1988",
+        "numericValue": 1988.0
+      },
+      {
+        "id": "0e28b5ac",
+        "title": "Bridge to Terabithia",
+        "displayValue": "Year 1977",
+        "numericValue": 1977.0
+      },
+      {
+        "id": "bd7505b8",
+        "title": "The Phantom Tollbooth",
+        "displayValue": "Year 1961",
+        "numericValue": 1961.0
+      },
+      {
+        "id": "02d33517",
+        "title": "The Hobbit",
+        "displayValue": "Year 1937",
+        "numericValue": 1937.0
+      }
+    ]
+  },
+  {
+    "id": 116,
+    "date": "2027-02-11",
+    "title": "UNESCO World Heritage Inscriptions",
+    "unit": "Year Inscribed",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "7d6a0546",
+        "title": "Babylon",
+        "displayValue": "Year 2019",
+        "numericValue": 2019.0
+      },
+      {
+        "id": "61da02e0",
+        "title": "Qhapaq \u00d1an (Andean Road System )",
+        "displayValue": "Year 2014",
+        "numericValue": 2014.0
+      },
+      {
+        "id": "6e0cbba3",
+        "title": "Archaeological Areas of Pompeii",
+        "displayValue": "Year 1997",
+        "numericValue": 1997.0
+      },
+      {
+        "id": "8442a42f",
+        "title": "Angkor",
+        "displayValue": "Year 1992",
+        "numericValue": 1992.0
+      },
+      {
+        "id": "99be119b",
+        "title": "Alhambra, Generalife and Albayz\u00edn",
+        "displayValue": "Year 1984",
+        "numericValue": 1984.0
+      },
+      {
+        "id": "62aaf443",
+        "title": "Palace and Park of Versailles",
+        "displayValue": "Year 1979",
+        "numericValue": 1979.0
+      }
+    ]
+  },
+  {
+    "id": 117,
+    "date": "2027-02-12",
+    "title": "Rock & Pop Band Origins",
+    "unit": "Year Formed",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "65c211c8",
+        "title": "Twenty One Pilots",
+        "displayValue": "Year 2009",
+        "numericValue": 2009.0
+      },
+      {
+        "id": "2eadb398",
+        "title": "The Strokes",
+        "displayValue": "Year 1998",
+        "numericValue": 1998.0
+      },
+      {
+        "id": "7a773e16",
+        "title": "Oasis",
+        "displayValue": "Year 1991",
+        "numericValue": 1991.0
+      },
+      {
+        "id": "4d1fe628",
+        "title": "Metallica",
+        "displayValue": "Year 1981",
+        "numericValue": 1981.0
+      },
+      {
+        "id": "825ef355",
+        "title": "Ramones",
+        "displayValue": "Year 1974",
+        "numericValue": 1974.0
+      },
+      {
+        "id": "4b6b2ad0",
+        "title": "Pink Floyd",
+        "displayValue": "Year 1965",
+        "numericValue": 1965.0
+      }
+    ]
+  },
+  {
+    "id": 118,
+    "date": "2027-02-13",
+    "title": "The Probability Paradox: Classic Odds",
+    "unit": "Percentage Probability (%)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "0afb2f96",
+        "title": "Shared Birthday Among 23 People",
+        "displayValue": "50.73%",
+        "numericValue": 50.73
+      },
+      {
+        "id": "f8a94b11",
+        "title": "Exactly 3 Heads in 5 Fair Coin Tosses",
+        "displayValue": "31.25%",
+        "numericValue": 31.25
+      },
+      {
+        "id": "805420b5",
+        "title": "Drawing Any Face Card from a 52-Card Deck",
+        "displayValue": "23.08%",
+        "numericValue": 23.08
+      },
+      {
+        "id": "8d1c5bfb",
+        "title": "Rolling a Sum of 7 on Two 6-Sided Dice",
+        "displayValue": "16.67%",
+        "numericValue": 16.67
+      },
+      {
+        "id": "a7314b19",
+        "title": "Being Dealt a Pocket Pair in 2-Card Poker",
+        "displayValue": "5.88%",
+        "numericValue": 5.88
+      },
+      {
+        "id": "23f80581",
+        "title": "Rolling Double Sixes on Two 6-Sided Dice",
+        "displayValue": "2.78%",
+        "numericValue": 2.78
+      }
+    ]
+  },
+  {
+    "id": 119,
+    "date": "2027-02-14",
+    "title": "Major World Lakes",
+    "unit": "Surface Area (sq km )",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "81b80d2a",
+        "title": "Lake Victoria",
+        "displayValue": "59,947 sq km",
+        "numericValue": 59947.0
+      },
+      {
+        "id": "33a26967",
+        "title": "Lake Baikal",
+        "displayValue": "31,722 sq km",
+        "numericValue": 31722.0
+      },
+      {
+        "id": "68a1c351",
+        "title": "Lake Ladoga",
+        "displayValue": "17,700 sq km",
+        "numericValue": 17700.0
+      },
+      {
+        "id": "7482b9ba",
+        "title": "Lake Titicaca",
+        "displayValue": "8,372 sq km",
+        "numericValue": 8372.0
+      },
+      {
+        "id": "4fe7bca2",
+        "title": "Lake Okeechobee",
+        "displayValue": "1,900 sq km",
+        "numericValue": 1900.0
+      },
+      {
+        "id": "01919a5e",
+        "title": "Lake Tahoe",
+        "displayValue": "496 sq km",
+        "numericValue": 496.0
+      }
+    ]
+  },
+  {
+    "id": 120,
+    "date": "2027-02-15",
+    "title": "Landmark Invention Patents",
+    "unit": "Year Patent Granted",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "35c4ca25",
+        "title": "Velcro (Hook-and-Loop Fastener )",
+        "displayValue": "Year 1955",
+        "numericValue": 1955.0
+      },
+      {
+        "id": "af588bf9",
+        "title": "Monopoly Board Game",
+        "displayValue": "Year 1935",
+        "numericValue": 1935.0
+      },
+      {
+        "id": "d84f9f36",
+        "title": "Modern Zipper (Separable Fastener )",
+        "displayValue": "Year 1917",
+        "numericValue": 1917.0
+      },
+      {
+        "id": "505fc737",
+        "title": "Wright Brothers Flying-Machine",
+        "displayValue": "Year 1906",
+        "numericValue": 1906.0
+      },
+      {
+        "id": "cc1f01b2",
+        "title": "Portland Cement",
+        "displayValue": "Year 1824",
+        "numericValue": 1824.0
+      },
+      {
+        "id": "3a9e0834",
+        "title": "Spinning Jenny",
+        "displayValue": "Year 1770",
+        "numericValue": 1770.0
+      }
+    ]
   }
 ]
