@@ -2,6 +2,7 @@ import argparse
 import json
 import math
 import os
+import re
 import secrets
 import sys
 from datetime import date, datetime, timedelta
@@ -12,7 +13,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 EASTERN_TZ = ZoneInfo("America/New_York")
 DEFAULT_QUEUE_PATH = REPO_ROOT / "review_queue.json"
 DEFAULT_OUTPUT_PATH = REPO_ROOT / "api" / "puzzles.json"
+SUPPORTED_SCHEMA_VERSIONS = {None, 1}
 MAX_JS_SAFE_INT = 9_007_199_254_740_991
+MAX_TITLE_LEN = 120
+MAX_LABEL_LEN = 60
+CONTROL_CHAR_RE = re.compile(r"[\x00-\x1f\x7f]")
 
 
 def generate_opaque_ids(count=6):
@@ -22,19 +27,29 @@ def generate_opaque_ids(count=6):
             return ids
 
 
+def clean_str(val, field_name, max_len, errors):
+    if not isinstance(val, str):
+        errors.append(f"{field_name} must be a string")
+        return ""
+    cleaned = val.strip()
+    if not cleaned:
+        errors.append(f"missing {field_name}")
+    elif len(cleaned) > max_len:
+        errors.append(f"{field_name} exceeds {max_len} chars")
+    elif CONTROL_CHAR_RE.search(cleaned):
+        errors.append(f"{field_name} contains disallowed control characters")
+    return cleaned
+
+
 def validate_and_compile_puzzle(puz, puzzle_id, scheduled_date):
     errors = []
     if not isinstance(puz, dict):
         return None, [f"expected object, got {type(puz).__name__}"]
 
-    title = (puz.get("category_title") or "").strip() if isinstance(puz.get("category_title"), str) else ""
-    metric = (puz.get("metric") or "").strip() if isinstance(puz.get("metric"), str) else ""
+    title = clean_str(puz.get("category_title"), "category_title", MAX_TITLE_LEN, errors)
+    metric = clean_str(puz.get("metric"), "metric", MAX_TITLE_LEN, errors)
     raw_items = puz.get("items")
 
-    if not title:
-        errors.append("missing category_title")
-    if not metric:
-        errors.append("missing metric")
     if not isinstance(raw_items, list) or len(raw_items) != 6:
         count = len(raw_items) if isinstance(raw_items, list) else type(raw_items).__name__
         errors.append(f"expected 6 items, got {count}")
@@ -49,19 +64,15 @@ def validate_and_compile_puzzle(puz, puzzle_id, scheduled_date):
             errors.append(f"item[{idx}] is not an object")
             continue
 
-        name = (item.get("name") or "").strip() if isinstance(item.get("name"), str) else ""
-        label = (item.get("label") or "").strip() if isinstance(item.get("label"), str) else ""
+        name = clean_str(item.get("name"), f"item[{idx}].name", MAX_TITLE_LEN, errors)
+        label = clean_str(item.get("label"), f"item[{idx}].label", MAX_LABEL_LEN, errors)
         raw_val = item.get("value")
 
-        if not name:
-            errors.append(f"item[{idx}] missing name")
-        elif name.lower() in seen_names:
-            errors.append(f"duplicate item name '{name}'")
-        else:
-            seen_names.add(name.lower())
-
-        if not label:
-            errors.append(f"item[{idx}] missing label")
+        if name:
+            if name.lower() in seen_names:
+                errors.append(f"duplicate item name '{name}'")
+            else:
+                seen_names.add(name.lower())
 
         if isinstance(raw_val, bool) or not isinstance(raw_val, (int, float)) or not math.isfinite(raw_val):
             errors.append(f"item[{idx}] invalid numeric value: {raw_val!r}")
@@ -77,7 +88,6 @@ def validate_and_compile_puzzle(puz, puzzle_id, scheduled_date):
     if errors:
         return None, errors
 
-    # Sort strictly descending to match topLabel="HIGHEST" / bottomLabel="LOWEST"
     parsed_items.sort(key=lambda entry: entry[0], reverse=True)
     opaque_ids = generate_opaque_ids(len(parsed_items))
 
@@ -128,6 +138,11 @@ def publish_puzzles(
 
     if not isinstance(new_data, dict):
         print("❌ Error: review_queue.json root must be a JSON object.")
+        sys.exit(1)
+
+    schema_version = new_data.get("schema_version")
+    if schema_version not in SUPPORTED_SCHEMA_VERSIONS:
+        print(f"❌ Error: unsupported review_queue.json schema_version={schema_version!r}.")
         sys.exit(1)
 
     raw_puzzles = new_data.get("puzzles")

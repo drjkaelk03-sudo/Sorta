@@ -6,7 +6,7 @@ const EASTERN_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York',
   year: 'numeric',
   month: '2-digit',
-  day: '2-digit'
+  day: '2-digit',
 });
 
 let cachedIndex = null;
@@ -69,18 +69,23 @@ export function isValidPuzzle(puzzle) {
 
 export function resolveDailyPuzzle(dateString) {
   const { puzzles, byDate } = loadPuzzleIndex();
-  const dayIndex = getDayIndex(dateString);
-  const fallbackIndex = ((dayIndex % puzzles.length) + puzzles.length) % puzzles.length;
-  let puzzle = byDate.get(dateString) || puzzles[fallbackIndex];
-
-  if (!isValidPuzzle(puzzle)) {
-    console.error(`CRITICAL: Puzzle data corrupted for date: ${dateString}`);
-    puzzle = puzzles.find(isValidPuzzle);
-    if (!puzzle) {
-      throw new Error('No valid puzzles found in archive');
-    }
+  const exact = byDate.get(dateString);
+  if (exact && isValidPuzzle(exact)) {
+    return exact;
   }
-  return puzzle;
+
+  // Fallback rotation strictly draws from already-released puzzles so gap days never leak future puzzles
+  const released = puzzles.filter(
+    (p) => typeof p?.date === 'string' && p.date <= dateString && isValidPuzzle(p),
+  );
+  const pool = released.length > 0 ? released : puzzles.filter(isValidPuzzle);
+  if (pool.length === 0) {
+    throw new Error('No valid puzzles found in archive');
+  }
+
+  const dayIndex = getDayIndex(dateString);
+  const fallbackIndex = ((dayIndex % pool.length) + pool.length) % pool.length;
+  return pool[fallbackIndex];
 }
 
 export function isPuzzleAllowedForValidation(puzzle, todayDateString) {
@@ -90,5 +95,13 @@ export function isPuzzleAllowedForValidation(puzzle, todayDateString) {
   if (typeof puzzle.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(puzzle.date)) {
     return false;
   }
-  return puzzle.date <= todayDateString;
+  if (puzzle.date <= todayDateString) {
+    return true;
+  }
+  // Guarantee daily/validate contract consistency even before the archive's first scheduled date
+  try {
+    return resolveDailyPuzzle(todayDateString).id === puzzle.id;
+  } catch {
+    return false;
+  }
 }

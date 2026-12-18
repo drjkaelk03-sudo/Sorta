@@ -7,6 +7,8 @@ import {
   isValidPuzzleShape,
 } from './utils/storage';
 
+const DAILY_FETCH_TIMEOUT_MS = 8000;
+
 const EMERGENCY_PUZZLE = {
   id: 999,
   date: '1999-01-01',
@@ -17,12 +19,12 @@ const EMERGENCY_PUZZLE = {
   topLabel: 'OLDEST',
   bottomLabel: 'NEWEST',
   items: [
-    { id: '1', title: 'THE UNIVERSE', displayValue: '13.8 B', numericValue: 13800000000 },
-    { id: '2', title: 'EARTH', displayValue: '4.5 B', numericValue: 4500000000 },
-    { id: '3', title: 'DINOSAURS (EXTINCTION)', displayValue: '66 M', numericValue: 66000000 },
-    { id: '4', title: 'HUMAN CIVILIZATION', displayValue: '6,000', numericValue: 6000 },
-    { id: '5', title: 'THE INTERNET', displayValue: '41', numericValue: 41 },
-    { id: '6', title: 'THIS GAME', displayValue: '0', numericValue: 0 },
+    { id: 'e1a2b3c4', title: 'THE UNIVERSE', displayValue: '13.8 B', numericValue: 13800000000 },
+    { id: 'f5d6e7a8', title: 'EARTH', displayValue: '4.5 B', numericValue: 4500000000 },
+    { id: 'a9b0c1d2', title: 'DINOSAURS (EXTINCTION)', displayValue: '66 M', numericValue: 66000000 },
+    { id: 'c3d4e5f6', title: 'HUMAN CIVILIZATION', displayValue: '6,000', numericValue: 6000 },
+    { id: '12ab34cd', title: 'THE INTERNET', displayValue: '41', numericValue: 41 },
+    { id: '90ef78ab', title: 'THIS GAME', displayValue: '0', numericValue: 0 },
   ],
 };
 
@@ -33,10 +35,21 @@ export default function App() {
 
   useEffect(() => {
     let isMounted = true;
+    const activeControllers = new Set();
 
     const loadPuzzle = async ({ silent = false } = {}) => {
+      const controller = new AbortController();
+      activeControllers.add(controller);
+      const timeoutId = setTimeout(() => controller.abort(), DAILY_FETCH_TIMEOUT_MS);
+
       try {
-        const response = await fetch('/api/daily', { cache: 'no-store' });
+        const response = await fetch('/api/daily', {
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
+        activeControllers.delete(controller);
+
         if (!response.ok) throw new Error('Failed to load puzzle');
         const serverPuzzle = await response.json();
 
@@ -57,27 +70,26 @@ export default function App() {
           setLoading(false);
         }
       } catch {
-        if (silent) return;
+        clearTimeout(timeoutId);
+        activeControllers.delete(controller);
+        if (silent || !isMounted) return;
 
         const cached = getCachedDailyPuzzle(getClientEasternDateString());
-        if (cached && isMounted) {
+        if (cached) {
           currentPuzzleDateRef.current = cached.puzzleDate;
           setDailyPuzzle(cached);
           setLoading(false);
           return;
         }
 
-        if (isMounted) {
-          currentPuzzleDateRef.current = null;
-          setDailyPuzzle(EMERGENCY_PUZZLE);
-          setLoading(false);
-        }
+        currentPuzzleDateRef.current = null;
+        setDailyPuzzle(EMERGENCY_PUZZLE);
+        setLoading(false);
       }
     };
 
     void loadPuzzle();
 
-    // If a tab stays open past midnight Eastern, silently load the new day's puzzle when returning
     const handleVisibilityChange = () => {
       if (document.visibilityState !== 'visible') return;
       const todayET = getClientEasternDateString();
@@ -89,6 +101,8 @@ export default function App() {
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {
       isMounted = false;
+      activeControllers.forEach((c) => c.abort());
+      activeControllers.clear();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);

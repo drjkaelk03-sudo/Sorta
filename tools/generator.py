@@ -21,11 +21,11 @@ MAX_JS_SAFE_INT = 9_007_199_254_740_991
 
 
 class PuzzleItem(BaseModel):
-    name: str = Field(description="The name of the item (e.g., Cheetah, Usain Bolt, Haitian Revolution).")
-    value: float = Field(description="The exact numeric value for this item (e.g., 75.0, 27.78, 1791.0).")
-    label: str = Field(description="The formatted display text on the tile (e.g., '75 mph', '27.78 mph', 'Year 1791').")
-    tile_type: str = Field(description="Must be 'Baseline' or the exact name of the Special Tile used (e.g., 'Trojan Horse', 'Conditional').")
-    knowledge_tier: str = Field(description="Must be exactly 'Popular' or 'Niche'.")
+    name: str = Field(max_length=120, description="The name of the item.")
+    value: float = Field(description="The exact finite numeric value for this item.")
+    label: str = Field(max_length=60, description="The formatted display text on the tile.")
+    tile_type: str = Field(description="Must be 'Baseline' or a Special Tile name.")
+    knowledge_tier: str = Field(description="Must be 'Popular' or 'Niche'.")
 
     @field_validator("value")
     @classmethod
@@ -36,11 +36,11 @@ class PuzzleItem(BaseModel):
 
 
 class DailyPuzzle(BaseModel):
-    category_title: str = Field(description="The overarching theme (e.g., 'Blockbuster Run-times', 'Deep-Sea Trench Depths').")
-    metric: str = Field(description="What the player is sorting by (e.g., 'Minutes', 'Meters Below Sea Level', 'Gross Revenue').")
-    theme_scope: str = Field(description="Must be exactly 'Broad Theme', 'Niche Theme', or 'Freaky Friday Special'.")
-    format_type: str = Field(description="Must be 'Standard 3/3 Split' OR the exact name of the Freaky Friday Special Edition used.")
-    items: list[PuzzleItem] = Field(description="Exactly 6 items with strictly distinct numeric values, sorted highest value to lowest value.")
+    category_title: str = Field(max_length=120, description="The overarching theme.")
+    metric: str = Field(max_length=120, description="What the player is sorting by.")
+    theme_scope: str = Field(description="Must be 'Broad Theme', 'Niche Theme', or 'Freaky Friday Special'.")
+    format_type: str = Field(description="Must be 'Standard 3/3 Split' or a Freaky Friday concept.")
+    items: list[PuzzleItem] = Field(description="Exactly 6 items with strictly distinct values, highest to lowest.")
 
     @field_validator("items")
     @classmethod
@@ -50,6 +50,9 @@ class DailyPuzzle(BaseModel):
         values = [item.value for item in items]
         if len(set(values)) != 6:
             raise ValueError("all 6 item numeric values must be strictly distinct")
+        names = [item.name.strip().lower() for item in items]
+        if len(set(names)) != 6:
+            raise ValueError("all 6 item names must be distinct")
         return items
 
 
@@ -63,30 +66,19 @@ Your job is to generate a batch of daily puzzles.
 
 RULE 1: THE MACRO SCHEDULE (PACING & STAGGERING)
 - Every 7th puzzle (Puzzles #7, #14, #21, #28) MUST be a "Freaky Friday Special Edition".
-- For the remaining standard puzzles, strictly ALTERNATE the overarching theme scope:
-  - Standard Odd Days: MUST be a "Broad Theme".
-  - Standard Even Days: MUST be a "Niche Theme".
+- For the remaining standard puzzles, strictly ALTERNATE Broad Theme (odd) and Niche Theme (even).
 
-RULE 2: THEME SCOPE DEFINITIONS
-1. BROAD THEMES: universally shared experiences, popular culture, everyday commerce, food, sports, and general knowledge.
-2. NICHE THEMES: focused academic, historical, scientific, or subculture topics that remain deductible through logic and scale.
+RULE 2: STANDARD DAILY FORMAT (6 ITEMS PER PUZZLE)
+- ZERO ANCHORS: No obvious freebie top/bottom items.
+- 4/2 KNOWLEDGE SPLIT: 4 'Popular' items and 2 'Niche' items.
+- 3/3 MECHANICAL SPLIT: 3 'Baseline' tiles and 3 'Special' tiles (Pair + Wildcard).
+- SPECIAL TILES: Trojan Horse, Conditional, Human Anchor, Aggregate, Doppelgänger, Familiarity Trap.
 
-RULE 3: THE STANDARD DAILY FORMAT (6 ITEMS PER PUZZLE)
-1. ZERO ANCHORS: No obvious, freebie top or bottom items.
-2. THE 4/2 KNOWLEDGE SPLIT: 4 universally recognized ('Popular') items and 2 deep cuts ('Niche').
-3. THE 3/3 MECHANICAL SPLIT: 3 'Baseline' tiles and 3 'Special' tiles (a Pair + 1 Wildcard).
-
-RULE 4: SPECIAL TILE GLOSSARY
-Trojan Horse, Conditional, Human Anchor, Aggregate, Doppelgänger, Familiarity Trap.
-
-RULE 5: FREAKY FRIDAY SPECIAL EDITIONS
-Pick distinct concepts from: Pop-Culture Collisions, The Zero/Negative Trap, The Micro-Scale Sort, The Time Capsule Sort, The Near-Miss Gauntlet, The Money Illusion, The Dunning-Kruger Trap, The Stroop Inversion, The Echo Chamber, The David vs. Goliath, The Probability Paradox, The Lifespan Lottery.
-
-RULE 6: FACTUAL & EVERGREEN INTEGRITY
+RULE 3: FACTUAL & EVERGREEN INTEGRITY
 - Prefer stable, evergreen, verifiable facts (or explicitly date-stamp volatile metrics).
-- Every item must strictly belong to the puzzle's category (never mix Summer/Winter Olympics or ground/space observatories).
+- Every item must strictly belong to the puzzle's category.
 - Every puzzle MUST have 6 strictly distinct, finite numeric values (zero ties, >1% separation where possible) ordered HIGHEST to LOWEST.
-- Never repeat any entity across the batch.
+- Never repeat any category title or entity across the batch.
 """
 
 
@@ -100,8 +92,7 @@ def load_existing_titles(archive_path=ARCHIVE_PATH):
         return []
 
 
-def build_prompt(batch_size):
-    existing_titles = load_existing_titles()
+def build_prompt(batch_size, existing_titles):
     recent_titles = existing_titles[-MAX_PROMPT_HISTORY_TITLES:]
     prompt = f"{SYSTEM_PROMPT}\nOutput exactly {batch_size} puzzles adhering strictly to this schema.\n"
     if recent_titles:
@@ -126,7 +117,9 @@ def generate_puzzles(model_name, output_path=DEFAULT_OUTPUT_PATH, batch_size=30,
         sys.exit(1)
 
     client = genai.Client(api_key=api_key)
-    prompt = build_prompt(batch_size)
+    existing_titles = load_existing_titles()
+    existing_lower = {t.lower() for t in existing_titles}
+    prompt = build_prompt(batch_size, existing_titles)
 
     print(f"🤖 Consulting {model_name} to design {batch_size} SORTA puzzles...")
 
@@ -154,6 +147,18 @@ def generate_puzzles(model_name, output_path=DEFAULT_OUTPUT_PATH, batch_size=30,
                 raise RuntimeError("Empty response text returned by model")
 
             batch = PuzzleBatch.model_validate_json(response.text)
+            if len(batch.puzzles) != batch_size:
+                raise ValueError(f"expected {batch_size} puzzles, got {len(batch.puzzles)}")
+
+            # Full-archive local dedup check (protects once archive exceeds 120-title prompt window)
+            seen_batch = set()
+            collisions = []
+            for p in batch.puzzles:
+                norm = p.category_title.strip().lower()
+                if norm in existing_lower or norm in seen_batch:
+                    collisions.append(p.category_title)
+                seen_batch.add(norm)
+
             payload = {
                 "schema_version": QUEUE_SCHEMA_VERSION,
                 "batch_id": str(uuid.uuid4()),
@@ -166,6 +171,8 @@ def generate_puzzles(model_name, output_path=DEFAULT_OUTPUT_PATH, batch_size=30,
             tmp_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
             os.replace(tmp_path, output_path)
             print(f"✅ Success! {len(batch.puzzles)} validated puzzles saved to {output_path}.")
+            if collisions:
+                print(f"⚠️ Notice: {len(collisions)} generated title(s) collide with the full archive and must be edited before publish.py: {collisions}")
             return
 
         except Exception as err:
@@ -183,35 +190,11 @@ def generate_puzzles(model_name, output_path=DEFAULT_OUTPUT_PATH, batch_size=30,
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate a Sorta puzzle batch via Gemini.")
-    parser.add_argument(
-        "--model",
-        default=os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen"),
-        help="Gemini model ID (default: GEMINI_MODEL env or gemini-4-hydrogen)",
-    )
-    parser.add_argument(
-        "--count",
-        type=int,
-        default=int(os.environ.get("SORTA_BATCH_SIZE", "30")),
-        help="Number of puzzles to generate (default: 30)",
-    )
-    parser.add_argument(
-        "--max-output-tokens",
-        type=int,
-        default=int(os.environ.get("GEMINI_MAX_OUTPUT_TOKENS", "65536")),
-        help="Max output tokens (default: 65536)",
-    )
-    parser.add_argument(
-        "--temperature",
-        type=float,
-        default=None,
-        help="Optional sampling temperature (omit to use model default)",
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=DEFAULT_OUTPUT_PATH,
-        help="Output path for review_queue.json",
-    )
+    parser.add_argument("--model", default=os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen"))
+    parser.add_argument("--count", type=int, default=int(os.environ.get("SORTA_BATCH_SIZE", "30")))
+    parser.add_argument("--max-output-tokens", type=int, default=int(os.environ.get("GEMINI_MAX_OUTPUT_TOKENS", "65536")))
+    parser.add_argument("--temperature", type=float, default=None)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
     args = parser.parse_args()
     generate_puzzles(
         model_name=args.model,

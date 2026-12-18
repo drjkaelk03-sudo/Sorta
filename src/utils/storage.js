@@ -1,5 +1,5 @@
-const STATS_KEY = 'sorta_player_stats';
-const PROGRESS_KEY = 'sorta_daily_progress';
+export const STATS_KEY = 'sorta_player_stats';
+export const PROGRESS_KEY = 'sorta_daily_progress';
 const CACHE_KEY = 'sorta_daily_cache';
 const MUTE_KEY = 'sorta_audio_muted';
 
@@ -32,9 +32,12 @@ export function getClientEasternDateString(now = new Date()) {
 
 export function getUtcDayIndex(dateString) {
   if (typeof dateString !== 'string' || !ISO_DATE_RE.test(dateString)) return null;
-  const ms = Date.parse(`${dateString}T00:00:00Z`);
-  if (!Number.isFinite(ms)) return null;
-  return Math.floor(ms / 86400000);
+  const [y, m, d] = dateString.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+    return null;
+  }
+  return Math.floor(dt.getTime() / 86400000);
 }
 
 export function createDefaultStats() {
@@ -50,28 +53,35 @@ export function createDefaultStats() {
   };
 }
 
-function toNonNegativeInt(value, fallback = 0) {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : fallback;
+function toSafeNonNegativeInt(value, fallback = 0) {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : fallback;
 }
 
 function normalizeStats(candidate) {
-  if (!candidate || typeof candidate !== 'object') return createDefaultStats();
+  if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+    return createDefaultStats();
+  }
 
   const rawDist = Array.isArray(candidate.distribution) ? candidate.distribution : [];
   const distribution = Array.from({ length: MAX_ATTEMPTS }, (_, idx) =>
-    toNonNegativeInt(rawDist[idx], 0),
+    toSafeNonNegativeInt(rawDist[idx], 0),
   );
+  const distSum = distribution.reduce((acc, n) => acc + n, 0);
 
-  const played = toNonNegativeInt(candidate.played, 0);
-  const wins = Math.min(played, toNonNegativeInt(candidate.wins, 0));
-  const currentStreak = toNonNegativeInt(candidate.currentStreak, 0);
-  const maxStreak = Math.max(currentStreak, toNonNegativeInt(candidate.maxStreak, 0));
+  const rawPlayed = toSafeNonNegativeInt(candidate.played, 0);
+  const rawWins = toSafeNonNegativeInt(candidate.wins, 0);
+  const wins = Number.isSafeInteger(Math.max(rawWins, distSum)) ? Math.max(rawWins, distSum) : rawWins;
+  const played = Math.max(rawPlayed, wins);
+  const currentStreak = Math.min(wins, toSafeNonNegativeInt(candidate.currentStreak, 0));
+  const maxStreak = Math.min(wins, Math.max(currentStreak, toSafeNonNegativeInt(candidate.maxStreak, 0)));
   const lastPlayedPuzzleId =
-    typeof candidate.lastPlayedPuzzleId === 'number' && Number.isInteger(candidate.lastPlayedPuzzleId)
+    typeof candidate.lastPlayedPuzzleId === 'number' &&
+    Number.isSafeInteger(candidate.lastPlayedPuzzleId) &&
+    candidate.lastPlayedPuzzleId > 0
       ? candidate.lastPlayedPuzzleId
       : null;
   const lastCompletedDate =
-    typeof candidate.lastCompletedDate === 'string' && ISO_DATE_RE.test(candidate.lastCompletedDate)
+    typeof candidate.lastCompletedDate === 'string' && getUtcDayIndex(candidate.lastCompletedDate) !== null
       ? candidate.lastCompletedDate
       : null;
 
@@ -93,9 +103,8 @@ export function getPlayerStats() {
     const raw = window.localStorage.getItem(STATS_KEY);
     if (!raw) return createDefaultStats();
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return createDefaultStats();
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return createDefaultStats();
 
-    // Migrate legacy v1 { payload, hash } saves cleanly without losing player history
     const source = parsed.payload && typeof parsed.payload === 'object' ? parsed.payload : parsed;
     const normalized = normalizeStats(source);
 
@@ -119,26 +128,27 @@ export function savePlayerStats(stats) {
 
 export function recordGameResult(prevStats, { puzzleId, puzzleDate, isWin, attemptsCount }) {
   const prev = normalizeStats(prevStats);
-
-  // Never pollute player stats with emergency offline fallback games
-  if (!puzzleDate || !ISO_DATE_RE.test(puzzleDate)) {
+  const todayIdx = getUtcDayIndex(puzzleDate);
+  if (todayIdx === null) {
     return prev;
   }
 
-  // Idempotent per authoritative puzzleDate: replaying today never double-counts or wipes streak
-  if (prev.lastCompletedDate === puzzleDate) {
+  const prevIdx = getUtcDayIndex(prev.lastCompletedDate);
+  // Monotonic guard: same-day replays OR backward clock-skew dates never double-count or regress streak
+  if (prevIdx !== null && todayIdx <= prevIdx) {
     return prev;
   }
 
   if (isWin) {
     let isConsecutive = false;
-    const todayIdx = getUtcDayIndex(puzzleDate);
-    const prevIdx = getUtcDayIndex(prev.lastCompletedDate);
-
-    if (todayIdx !== null && prevIdx !== null) {
+    if (prevIdx !== null) {
       isConsecutive = todayIdx - prevIdx === 1;
-    } else if (prev.lastCompletedDate === null && prev.lastPlayedPuzzleId !== null && typeof puzzleId === 'number') {
-      // One-time bridge for v1 saves that only stored lastPlayedPuzzleId
+    } else if (
+      prev.lastCompletedDate === null &&
+      prev.lastPlayedPuzzleId !== null &&
+      typeof puzzleId === 'number' &&
+      Number.isSafeInteger(puzzleId)
+    ) {
       isConsecutive = prev.lastPlayedPuzzleId === puzzleId - 1;
     }
 
@@ -151,7 +161,8 @@ export function recordGameResult(prevStats, { puzzleId, puzzleDate, isWin, attem
       wins: prev.wins + 1,
       currentStreak: newStreak,
       maxStreak: Math.max(prev.maxStreak, newStreak),
-      lastPlayedPuzzleId: typeof puzzleId === 'number' ? puzzleId : prev.lastPlayedPuzzleId,
+      lastPlayedPuzzleId:
+        typeof puzzleId === 'number' && Number.isSafeInteger(puzzleId) ? puzzleId : prev.lastPlayedPuzzleId,
       lastCompletedDate: puzzleDate,
       distribution: prev.distribution.map((count, idx) => (idx === clampedIndex ? count + 1 : count)),
     };
@@ -161,20 +172,21 @@ export function recordGameResult(prevStats, { puzzleId, puzzleDate, isWin, attem
     ...prev,
     played: prev.played + 1,
     currentStreak: 0,
-    lastPlayedPuzzleId: typeof puzzleId === 'number' ? puzzleId : prev.lastPlayedPuzzleId,
+    lastPlayedPuzzleId:
+      typeof puzzleId === 'number' && Number.isSafeInteger(puzzleId) ? puzzleId : prev.lastPlayedPuzzleId,
     lastCompletedDate: puzzleDate,
   };
 }
 
 export function isValidPuzzleShape(puzzle) {
-  if (!puzzle || typeof puzzle !== 'object') return false;
-  if (typeof puzzle.id !== 'number' || !Number.isInteger(puzzle.id)) return false;
+  if (!puzzle || typeof puzzle !== 'object' || Array.isArray(puzzle)) return false;
+  if (typeof puzzle.id !== 'number' || !Number.isSafeInteger(puzzle.id) || puzzle.id <= 0) return false;
   if (typeof puzzle.title !== 'string' || puzzle.title.length === 0) return false;
   if (!Array.isArray(puzzle.items) || puzzle.items.length !== 6) return false;
 
   const seenIds = new Set();
   for (const item of puzzle.items) {
-    if (!item || typeof item.id !== 'string' || item.id.length === 0 || seenIds.has(item.id)) {
+    if (!item || typeof item !== 'object' || typeof item.id !== 'string' || item.id.length === 0 || seenIds.has(item.id)) {
       return false;
     }
     if (typeof item.title !== 'string' || item.title.length === 0) {
@@ -186,7 +198,9 @@ export function isValidPuzzleShape(puzzle) {
 }
 
 export function loadDailyProgress(puzzle) {
-  if (typeof window === 'undefined' || !isValidPuzzleShape(puzzle) || !puzzle.puzzleDate) return null;
+  if (typeof window === 'undefined' || !isValidPuzzleShape(puzzle) || getUtcDayIndex(puzzle.puzzleDate) === null) {
+    return null;
+  }
   try {
     const raw = window.localStorage.getItem(PROGRESS_KEY);
     if (!raw) return null;
@@ -195,6 +209,7 @@ export function loadDailyProgress(puzzle) {
     if (
       !saved ||
       typeof saved !== 'object' ||
+      Array.isArray(saved) ||
       saved.schemaVersion !== PROGRESS_SCHEMA_VERSION ||
       saved.puzzleDate !== puzzle.puzzleDate ||
       saved.puzzleId !== puzzle.id
@@ -219,6 +234,8 @@ export function loadDailyProgress(puzzle) {
         !att ||
         typeof att !== 'object' ||
         !Number.isInteger(att.attemptNumber) ||
+        att.attemptNumber < 1 ||
+        att.attemptNumber > MAX_ATTEMPTS ||
         !Number.isInteger(att.exactMatches) ||
         att.exactMatches < 0 ||
         att.exactMatches > puzzle.items.length ||
@@ -246,8 +263,18 @@ export function loadDailyProgress(puzzle) {
       });
     }
 
-    // If game was finished without valid reveal data, treat as corrupt and start fresh
-    if (saved.gameState !== 'playing' && revealById.size !== puzzle.items.length) {
+    // Prevent Attempt-5 'playing' deadlock on reload
+    let resolvedGameState = saved.gameState;
+    const hasWinningAttempt = normalizedAttempts.some((a) => a.exactMatches === puzzle.items.length);
+    if (resolvedGameState === 'playing') {
+      if (hasWinningAttempt) {
+        resolvedGameState = 'won';
+      } else if (normalizedAttempts.length >= MAX_ATTEMPTS) {
+        resolvedGameState = 'lost';
+      }
+    }
+
+    if (resolvedGameState !== 'playing' && revealById.size !== puzzle.items.length) {
       return null;
     }
 
@@ -268,7 +295,7 @@ export function loadDailyProgress(puzzle) {
     return {
       sequence,
       attempts: normalizedAttempts,
-      gameState: saved.gameState,
+      gameState: resolvedGameState,
       revealData: revealById.size === puzzle.items.length ? saved.revealData : null,
     };
   } catch {
@@ -277,8 +304,16 @@ export function loadDailyProgress(puzzle) {
 }
 
 export function saveDailyProgress({ puzzleDate, puzzleId, sequence, attempts, gameState, revealData }) {
-  if (typeof window === 'undefined' || !puzzleDate || !ISO_DATE_RE.test(puzzleDate)) return;
+  if (typeof window === 'undefined' || getUtcDayIndex(puzzleDate) === null) return;
   try {
+    // Never write an illegal 5-attempt 'playing' state
+    const safeGameState =
+      gameState === 'playing' && attempts.length >= MAX_ATTEMPTS
+        ? attempts.some((a) => a.exactMatches === sequence.length)
+          ? 'won'
+          : 'lost'
+        : gameState;
+
     const payload = {
       schemaVersion: PROGRESS_SCHEMA_VERSION,
       puzzleDate,
@@ -289,7 +324,7 @@ export function saveDailyProgress({ puzzleDate, puzzleId, sequence, attempts, ga
         exactMatches: att.exactMatches,
         sequenceIds: att.sequence.map((item) => item.id),
       })),
-      gameState,
+      gameState: safeGameState,
       revealData: Array.isArray(revealData) ? revealData : null,
     };
     window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(payload));
@@ -299,7 +334,9 @@ export function saveDailyProgress({ puzzleDate, puzzleId, sequence, attempts, ga
 }
 
 export function saveCachedDailyPuzzle(puzzle) {
-  if (typeof window === 'undefined' || !isValidPuzzleShape(puzzle) || !puzzle.puzzleDate) return;
+  if (typeof window === 'undefined' || !isValidPuzzleShape(puzzle) || getUtcDayIndex(puzzle.puzzleDate) === null) {
+    return;
+  }
   try {
     window.localStorage.setItem(
       CACHE_KEY,

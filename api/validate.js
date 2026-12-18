@@ -1,5 +1,7 @@
 import { getEasternDateString, isPuzzleAllowedForValidation, loadPuzzleIndex } from './_puzzles.js';
 
+const MAX_BODY_BYTES = 16384;
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
@@ -10,6 +12,9 @@ export default async function handler(req, res) {
   try {
     let body = req.body;
     if (typeof body === 'string') {
+      if (body.length > MAX_BODY_BYTES) {
+        return res.status(413).json({ error: 'Request payload too large' });
+      }
       try {
         body = JSON.parse(body);
       } catch {
@@ -21,10 +26,13 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Invalid request body' });
     }
 
-    const { puzzleId, attemptSequence, clientAttemptNum } = body;
+    const puzzleId = Object.hasOwn(body, 'puzzleId') ? body.puzzleId : undefined;
+    const attemptSequence = Object.hasOwn(body, 'attemptSequence') ? body.attemptSequence : undefined;
+    const clientAttemptNum = Object.hasOwn(body, 'clientAttemptNum') ? body.clientAttemptNum : undefined;
+
     const isValidPuzzleId =
-      (typeof puzzleId === 'number' && Number.isInteger(puzzleId) && puzzleId > 0) ||
-      (typeof puzzleId === 'string' && /^\d+$/.test(puzzleId));
+      (typeof puzzleId === 'number' && Number.isSafeInteger(puzzleId) && puzzleId > 0) ||
+      (typeof puzzleId === 'string' && /^\d{1,12}$/.test(puzzleId) && Number(puzzleId) > 0);
 
     if (!isValidPuzzleId) {
       return res.status(400).json({ error: 'Invalid puzzleId' });
@@ -58,7 +66,13 @@ export default async function handler(req, res) {
     const validIds = new Set(puzzle.items.map((item) => item.id));
     const seenIds = new Set();
     for (const entry of attemptSequence) {
-      if (!entry || typeof entry !== 'object' || typeof entry.id !== 'string') {
+      if (
+        !entry ||
+        typeof entry !== 'object' ||
+        Array.isArray(entry) ||
+        !Object.hasOwn(entry, 'id') ||
+        typeof entry.id !== 'string'
+      ) {
         return res.status(400).json({ error: 'Invalid attempt sequence item' });
       }
       if (!validIds.has(entry.id) || seenIds.has(entry.id)) {
@@ -85,9 +99,9 @@ export default async function handler(req, res) {
             id,
             title,
             displayValue,
-            numericValue
+            numericValue,
           }))
-        : null
+        : null,
     });
   } catch (err) {
     console.error('Validation Error:', err);

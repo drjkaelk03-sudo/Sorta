@@ -13,6 +13,14 @@ if (!Array.isArray(puzzles) || puzzles.length === 0) {
   process.exit(1);
 }
 
+function hasControlChars(str) {
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    if (c <= 0x1f || c === 0x7f) return true;
+  }
+  return false;
+}
+
 function isValidIsoDate(str) {
   if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
   const [y, m, d] = str.split('-').map(Number);
@@ -39,6 +47,8 @@ for (const p of puzzles) {
 
   if (typeof p?.title !== 'string' || p.title.trim().length === 0) {
     errors.push(`${label}: missing title`);
+  } else if (p.title.length > 120 || hasControlChars(p.title)) {
+    errors.push(`${label}: title exceeds 120 chars or contains control characters`);
   } else {
     const normTitle = p.title.trim().toLowerCase();
     if (seenTitles.has(normTitle)) {
@@ -80,11 +90,11 @@ for (const p of puzzles) {
       itemIds.push(item.id);
     }
 
-    if (typeof item.title !== 'string' || item.title.trim().length === 0) {
-      errors.push(`${label}: item[${idx}] missing title`);
+    if (typeof item.title !== 'string' || item.title.trim().length === 0 || item.title.length > 120 || hasControlChars(item.title)) {
+      errors.push(`${label}: item[${idx}] invalid title`);
     }
-    if (typeof item.displayValue !== 'string' || item.displayValue.trim().length === 0) {
-      errors.push(`${label}: item[${idx}] missing displayValue`);
+    if (typeof item.displayValue !== 'string' || item.displayValue.trim().length === 0 || item.displayValue.length > 60 || hasControlChars(item.displayValue)) {
+      errors.push(`${label}: item[${idx}] invalid displayValue`);
     }
 
     const v = item.numericValue;
@@ -98,7 +108,6 @@ for (const p of puzzles) {
     vals.push(v);
   }
 
-  // Anti-spoiler check: reject sequential or monotonically sorted item IDs
   if (itemIds.length === 6) {
     const asc = [...itemIds].sort();
     const desc = [...asc].reverse();
@@ -119,7 +128,6 @@ for (const p of puzzles) {
       errors.push(`${label}: items unsorted`);
     }
 
-    // Warn on <1% adjacent margins (non-fatal)
     for (let i = 1; i < vals.length; i++) {
       const denom = Math.max(Math.abs(vals[i - 1]), Math.abs(vals[i]), 1e-9);
       if (Math.abs(vals[i - 1] - vals[i]) / denom < 0.01) {

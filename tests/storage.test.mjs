@@ -61,7 +61,7 @@ test('storage migrates v1 saves, preserves date streaks across leap years/wraps,
 
   // Leap year + archive wraparound (#90 -> #1)
   const leap1 = recordGameResult(
-    { ...day1, lastCompletedDate: '2028-02-28', lastPlayedPuzzleId: 90, currentStreak: 10, maxStreak: 10 },
+    { ...day1, played: 15, wins: 10, lastCompletedDate: '2028-02-28', lastPlayedPuzzleId: 90, currentStreak: 10, maxStreak: 10 },
     { puzzleId: 1, puzzleDate: '2028-02-29', isWin: true, attemptsCount: 3 },
   );
   assert.equal(leap1.currentStreak, 11);

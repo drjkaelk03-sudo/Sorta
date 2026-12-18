@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Reorder, motion, animate } from 'framer-motion';
 
-function formatAnimatedValue(val, targetValue) {
+function formatAnimatedValue(val, targetValue, isYearLike) {
+  if (isYearLike) {
+    return String(Math.round(val));
+  }
   const absTarget = Math.abs(targetValue);
   if (absTarget >= 1e9) {
     return `${(val / 1e9).toFixed(1)}B`;
@@ -25,6 +28,7 @@ export default function GameTile({
   handleKeyDown,
   minRevealedValue,
   maxRevealedValue,
+  isAscendingOrder,
   onDragEnd,
   tileStatus,
   skipRevealAnimation,
@@ -72,6 +76,13 @@ export default function GameTile({
         ? String(item.numericValue)
         : '';
 
+  const isYearLike =
+    typeof item.numericValue === 'number' &&
+    Number.isInteger(item.numericValue) &&
+    item.numericValue >= 1000 &&
+    item.numericValue <= 2150 &&
+    /^\d{4}$/.test(finalLabel.trim());
+
   useEffect(() => {
     if (!isRevealed || !countRef.current) return undefined;
 
@@ -80,14 +91,18 @@ export default function GameTile({
       return undefined;
     }
 
-    const startVal = minRevealedValue < 0 && item.numericValue < 0 ? minRevealedValue : 0;
+    const startVal = isYearLike
+      ? minRevealedValue
+      : minRevealedValue < 0 && item.numericValue < 0
+        ? minRevealedValue
+        : 0;
     const controls = animate(startVal, item.numericValue, {
       duration: 1.1,
       delay: index * 0.08,
       ease: 'easeOut',
       onUpdate: (val) => {
         if (countRef.current) {
-          countRef.current.textContent = formatAnimatedValue(val, item.numericValue);
+          countRef.current.textContent = formatAnimatedValue(val, item.numericValue, isYearLike);
         }
       },
       onComplete: () => {
@@ -97,14 +112,13 @@ export default function GameTile({
       },
     });
     return () => controls?.stop?.();
-  }, [isRevealed, skipRevealAnimation, item.numericValue, finalLabel, index, minRevealedValue]);
+  }, [isRevealed, skipRevealAnimation, item.numericValue, finalLabel, index, minRevealedValue, isYearLike]);
 
   const numericVal = typeof item.numericValue === 'number' && Number.isFinite(item.numericValue) ? item.numericValue : 0;
   const span = maxRevealedValue - minRevealedValue;
-  const fillWidth =
-    span > 0
-      ? Math.min(100, Math.max(15, 15 + ((numericVal - minRevealedValue) / span) * 85))
-      : 100;
+  const rawRatio = span > 0 ? (numericVal - minRevealedValue) / span : 1;
+  const directedRatio = isAscendingOrder ? 1 - rawRatio : rawRatio;
+  const fillWidth = Math.min(100, Math.max(15, 15 + directedRatio * 85));
 
   const handleDragStart = () => {
     if (typeof navigator !== 'undefined' && navigator.vibrate) {

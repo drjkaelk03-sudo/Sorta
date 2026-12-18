@@ -5,6 +5,8 @@ import { Share, Volume2, VolumeX, BarChart2 } from 'lucide-react';
 import GameTile from './GameTile';
 import StatsModal from './StatsModal';
 import {
+  STATS_KEY,
+  PROGRESS_KEY,
   getPlayerStats,
   savePlayerStats,
   recordGameResult,
@@ -97,7 +99,7 @@ export default function GameBoard({ dailyPuzzle }) {
   const [phase, setPhase] = useState(() => initialSession.phase);
   const [gameState, setGameState] = useState(() => initialSession.gameState);
   const [revealDataState, setRevealDataState] = useState(() => initialSession.revealData);
-  const [skipRevealAnimation] = useState(() => initialSession.restoredCompleted);
+  const [skipRevealAnimation, setSkipRevealAnimation] = useState(() => initialSession.restoredCompleted);
 
   const [shareCopied, setShareCopied] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
@@ -149,7 +151,29 @@ export default function GameBoard({ dailyPuzzle }) {
     });
   }, [dailyPuzzle.puzzleDate, dailyPuzzle.isEmergency, dailyPuzzle.id, sequence, attempts, gameState, revealDataState]);
 
-  // Restore keyboard focus cleanly after an Arrow/W/S reorder commits
+  // Cross-tab synchronization: prevent a stale tab from clobbering a completed tab
+  useEffect(() => {
+    const handleStorageSync = (e) => {
+      if (e.key === STATS_KEY) {
+        setPlayerStats(getPlayerStats());
+      } else if (e.key === PROGRESS_KEY && !dailyPuzzle.isEmergency) {
+        const synced = loadDailyProgress(dailyPuzzle);
+        if (synced && synced.attempts.length >= attempts.length) {
+          setSequence(synced.sequence);
+          setAttempts(synced.attempts);
+          setGameState(synced.gameState);
+          setRevealDataState(synced.revealData);
+          if (synced.gameState !== 'playing') {
+            setSkipRevealAnimation(true);
+            setPhase(synced.gameState === 'won' ? 'path_a_win' : 'idle');
+          }
+        }
+      }
+    };
+    window.addEventListener('storage', handleStorageSync);
+    return () => window.removeEventListener('storage', handleStorageSync);
+  }, [dailyPuzzle, attempts.length]);
+
   useEffect(() => {
     if (pendingFocusIndexRef.current === null) return;
     const targetIdx = pendingFocusIndexRef.current;
@@ -181,6 +205,12 @@ export default function GameBoard({ dailyPuzzle }) {
     .filter((v) => typeof v === 'number' && Number.isFinite(v));
   const minRevealedValue = revealedNumericValues.length > 0 ? Math.min(...revealedNumericValues) : 0;
   const maxRevealedValue = revealedNumericValues.length > 0 ? Math.max(...revealedNumericValues) : 1;
+  const isAscendingOrder =
+    Array.isArray(revealDataState) &&
+    revealDataState.length >= 2 &&
+    typeof revealDataState[0]?.numericValue === 'number' &&
+    typeof revealDataState[revealDataState.length - 1]?.numericValue === 'number' &&
+    revealDataState[0].numericValue < revealDataState[revealDataState.length - 1].numericValue;
 
   const handleToggleMute = () => {
     setIsAudioMuted((prev) => {
@@ -229,7 +259,9 @@ export default function GameBoard({ dailyPuzzle }) {
   };
 
   const handleLockIn = async () => {
-    if (phase !== 'idle' || gameState !== 'playing' || isSubmitting.current) return;
+    if (phase !== 'idle' || gameState !== 'playing' || isSubmitting.current || attempts.length >= MAX_ATTEMPTS) {
+      return;
+    }
     isSubmitting.current = true;
     setErrorMessage('');
 
@@ -253,25 +285,26 @@ export default function GameBoard({ dailyPuzzle }) {
         sequence: sequence.map(({ id }) => ({ id })),
         exactMatches,
       };
+      const nextAttempts = [...attempts, newAttempt];
+      const isWin = exactMatches === sequence.length;
+      const isFinalLoss = !isWin && trueAttemptNum >= MAX_ATTEMPTS;
 
-      setAttempts((prev) => [...prev, newAttempt]);
-
+      let nextSequence = sequence;
       if (Array.isArray(revealData)) {
         setRevealDataState(revealData);
-        setSequence((prev) =>
-          prev.map((item) => {
-            const serverItem = revealData.find((r) => r.id === item.id) || {};
-            const trueIndex = revealData.findIndex((r) => r.id === item.id);
-            return {
-              ...item,
-              ...serverItem,
-              trueRank: trueIndex !== -1 ? trueIndex + 1 : 0,
-            };
-          }),
-        );
+        nextSequence = sequence.map((item) => {
+          const serverItem = revealData.find((r) => r.id === item.id) || {};
+          const trueIndex = revealData.findIndex((r) => r.id === item.id);
+          return {
+            ...item,
+            ...serverItem,
+            trueRank: trueIndex !== -1 ? trueIndex + 1 : 0,
+          };
+        });
+        setSequence(nextSequence);
       }
 
-      const isWin = exactMatches === sequence.length;
+      setAttempts(nextAttempts);
 
       if (isWin) {
         setPhase('path_a_win');
@@ -303,25 +336,36 @@ export default function GameBoard({ dailyPuzzle }) {
         playAudio('thud_dissonant', isAudioMutedRef.current);
         triggerHaptic('error');
 
-        if (trueAttemptNum >= MAX_ATTEMPTS) {
+        if (isFinalLoss) {
+          // Persist terminal 'lost' state + stats immediately so a reload during the 500ms shake cannot deadlock
+          if (dailyPuzzle.puzzleDate && !dailyPuzzle.isEmergency) {
+            saveDailyProgress({
+              puzzleDate: dailyPuzzle.puzzleDate,
+              puzzleId: dailyPuzzle.id,
+              sequence: nextSequence,
+              attempts: nextAttempts,
+              gameState: 'lost',
+              revealData,
+            });
+          }
+          setPlayerStats((prev) => {
+            const updated = recordGameResult(prev, {
+              puzzleId: dailyPuzzle.id,
+              puzzleDate: dailyPuzzle.puzzleDate,
+              isWin: false,
+              attemptsCount: trueAttemptNum,
+            });
+            savePlayerStats(updated);
+            return updated;
+          });
           setStatusMessage(`Attempt ${trueAttemptNum} of ${MAX_ATTEMPTS}: ${exactMatches} of 6 correct. Game over.`);
         } else {
           setStatusMessage(`Attempt ${trueAttemptNum} of ${MAX_ATTEMPTS}: ${exactMatches} of 6 in the right spot.`);
         }
 
         scheduleTimeout(() => {
-          if (trueAttemptNum >= MAX_ATTEMPTS) {
+          if (isFinalLoss) {
             setGameState('lost');
-            setPlayerStats((prev) => {
-              const updated = recordGameResult(prev, {
-                puzzleId: dailyPuzzle.id,
-                puzzleDate: dailyPuzzle.puzzleDate,
-                isWin: false,
-                attemptsCount: trueAttemptNum,
-              });
-              savePlayerStats(updated);
-              return updated;
-            });
             scheduleTimeout(() => setShowStatsModal(true), 2500);
           }
           setPhase('idle');
@@ -330,7 +374,6 @@ export default function GameBoard({ dailyPuzzle }) {
       }
     };
 
-    // Emergency offline puzzle contains local ground-truth values
     if (dailyPuzzle.isEmergency) {
       clearTimeout(timeoutId);
       await new Promise((res) => setTimeout(res, 1500));
@@ -689,6 +732,7 @@ export default function GameBoard({ dailyPuzzle }) {
                     handleKeyDown={handleKeyDown}
                     minRevealedValue={minRevealedValue}
                     maxRevealedValue={maxRevealedValue}
+                    isAscendingOrder={isAscendingOrder}
                     tileStatus={tileStatus}
                     skipRevealAnimation={skipRevealAnimation}
                   />
