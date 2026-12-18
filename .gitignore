@@ -44,4 +44,3 @@ __pycache__/
 # ==========================================
 review_queue.json
 .vercel
-.env*

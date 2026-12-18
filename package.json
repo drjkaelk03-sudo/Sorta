@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audit:puzzles": "node tools/audit-puzzles.mjs",
+    "check": "npm run lint && npm run audit:puzzles && npm run build"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.3",

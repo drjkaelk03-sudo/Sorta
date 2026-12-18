@@ -27,6 +27,7 @@ export function getOrCreateAnonId() {
 
 export function sendTelemetry(eventData) {
   if (typeof window === 'undefined') return false;
+  if (import.meta.env.VITE_ENABLE_TELEMETRY !== 'true') return false;
   const payload = {
     ...eventData,
     anonId: getOrCreateAnonId(),
