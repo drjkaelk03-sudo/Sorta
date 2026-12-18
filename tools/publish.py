@@ -1,20 +1,34 @@
 import argparse
 import json
 import math
+import os
+import secrets
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
 EASTERN_TZ = ZoneInfo("America/New_York")
-DEFAULT_QUEUE_PATH = Path("review_queue.json")
-DEFAULT_OUTPUT_PATH = Path("api/puzzles.json")
+DEFAULT_QUEUE_PATH = REPO_ROOT / "review_queue.json"
+DEFAULT_OUTPUT_PATH = REPO_ROOT / "api" / "puzzles.json"
+MAX_JS_SAFE_INT = 9_007_199_254_740_991
 
 
-def validate_and_compile_puzzle(puz, puzzle_id, scheduled_date, index):
+def generate_opaque_ids(count=6):
+    while True:
+        ids = [secrets.token_hex(4) for _ in range(count)]
+        if len(set(ids)) == count and ids != sorted(ids) and ids != sorted(ids, reverse=True):
+            return ids
+
+
+def validate_and_compile_puzzle(puz, puzzle_id, scheduled_date):
     errors = []
-    title = (puz.get("category_title") or "").strip()
-    metric = (puz.get("metric") or "").strip()
+    if not isinstance(puz, dict):
+        return None, [f"expected object, got {type(puz).__name__}"]
+
+    title = (puz.get("category_title") or "").strip() if isinstance(puz.get("category_title"), str) else ""
+    metric = (puz.get("metric") or "").strip() if isinstance(puz.get("metric"), str) else ""
     raw_items = puz.get("items")
 
     if not title:
@@ -31,8 +45,12 @@ def validate_and_compile_puzzle(puz, puzzle_id, scheduled_date, index):
     seen_values = set()
 
     for idx, item in enumerate(raw_items):
-        name = (item.get("name") or "").strip()
-        label = (item.get("label") or "").strip()
+        if not isinstance(item, dict):
+            errors.append(f"item[{idx}] is not an object")
+            continue
+
+        name = (item.get("name") or "").strip() if isinstance(item.get("name"), str) else ""
+        label = (item.get("label") or "").strip() if isinstance(item.get("label"), str) else ""
         raw_val = item.get("value")
 
         if not name:
@@ -47,6 +65,8 @@ def validate_and_compile_puzzle(puz, puzzle_id, scheduled_date, index):
 
         if isinstance(raw_val, bool) or not isinstance(raw_val, (int, float)) or not math.isfinite(raw_val):
             errors.append(f"item[{idx}] invalid numeric value: {raw_val!r}")
+        elif abs(raw_val) > MAX_JS_SAFE_INT:
+            errors.append(f"item[{idx}] exceeds JS safe integer range: {raw_val!r}")
         elif raw_val in seen_values:
             errors.append(f"tied numeric value {raw_val!r} on '{name}'")
         else:
@@ -59,6 +79,7 @@ def validate_and_compile_puzzle(puz, puzzle_id, scheduled_date, index):
 
     # Sort strictly descending to match topLabel="HIGHEST" / bottomLabel="LOWEST"
     parsed_items.sort(key=lambda entry: entry[0], reverse=True)
+    opaque_ids = generate_opaque_ids(len(parsed_items))
 
     compiled = {
         "id": puzzle_id,
@@ -69,18 +90,31 @@ def validate_and_compile_puzzle(puz, puzzle_id, scheduled_date, index):
         "bottomLabel": "LOWEST",
         "items": [
             {
-                "id": str(item_index + 1),
+                "id": opaque_id,
                 "title": name,
                 "displayValue": label,
                 "numericValue": val,
             }
-            for item_index, (val, name, label) in enumerate(parsed_items)
+            for opaque_id, (val, name, label) in zip(opaque_ids, parsed_items)
         ],
     }
     return compiled, []
 
 
-def publish_puzzles(queue_path=DEFAULT_QUEUE_PATH, output_path=DEFAULT_OUTPUT_PATH, start_date_override=None, dry_run=False):
+def atomic_write_json(path, data):
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
+    tmp_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp_path, path)
+
+
+def publish_puzzles(
+    queue_path=DEFAULT_QUEUE_PATH,
+    output_path=DEFAULT_OUTPUT_PATH,
+    start_date_override=None,
+    dry_run=False,
+    allow_duplicates=False,
+    keep_queue=False,
+):
     print(f"📦 Reading {queue_path}...")
 
     try:
@@ -90,6 +124,10 @@ def publish_puzzles(queue_path=DEFAULT_QUEUE_PATH, output_path=DEFAULT_OUTPUT_PA
         sys.exit(1)
     except json.JSONDecodeError as err:
         print(f"❌ Error: {queue_path} is not valid JSON: {err}")
+        sys.exit(1)
+
+    if not isinstance(new_data, dict):
+        print("❌ Error: review_queue.json root must be a JSON object.")
         sys.exit(1)
 
     raw_puzzles = new_data.get("puzzles")
@@ -117,13 +155,10 @@ def publish_puzzles(queue_path=DEFAULT_QUEUE_PATH, output_path=DEFAULT_OUTPUT_PA
         next_id = 1
         default_start = today_et
 
-    if start_date_override:
-        start_date = date.fromisoformat(start_date_override)
-    else:
-        start_date = default_start
+    start_date = date.fromisoformat(start_date_override) if start_date_override else default_start
 
-    existing_titles = {p["title"].strip().lower() for p in existing_puzzles if p.get("title")}
-    existing_dates = {p["date"] for p in existing_puzzles if p.get("date")}
+    existing_titles = {p["title"].strip().lower() for p in existing_puzzles if isinstance(p, dict) and p.get("title")}
+    existing_dates = {p["date"] for p in existing_puzzles if isinstance(p, dict) and p.get("date")}
 
     print(f"⚙️ Validating & sorting {len(raw_puzzles)} puzzles (starting ID #{next_id} on {start_date.isoformat()})...")
 
@@ -133,18 +168,25 @@ def publish_puzzles(queue_path=DEFAULT_QUEUE_PATH, output_path=DEFAULT_OUTPUT_PA
     for idx, puz in enumerate(raw_puzzles):
         scheduled_date = start_date + timedelta(days=idx)
         date_str = scheduled_date.strftime("%Y-%m-%d")
+        title_preview = puz.get("category_title", "?") if isinstance(puz, dict) else "?"
+
         if date_str in existing_dates:
-            validation_failures.append((idx, puz.get("category_title", "?"), [f"date collision on {date_str}"]))
+            validation_failures.append((idx, title_preview, [f"date collision on {date_str}"]))
             continue
 
-        compiled, errors = validate_and_compile_puzzle(puz, next_id + idx, scheduled_date, idx)
+        compiled, errors = validate_and_compile_puzzle(puz, next_id + idx, scheduled_date)
         if errors:
-            validation_failures.append((idx, puz.get("category_title", "?"), errors))
+            validation_failures.append((idx, title_preview, errors))
             continue
 
-        if compiled["title"].lower() in existing_titles:
-            print(f"⚠️ Warning: duplicate category title detected -> '{compiled['title']}'")
-        existing_titles.add(compiled["title"].lower())
+        norm_title = compiled["title"].lower()
+        if norm_title in existing_titles:
+            if not allow_duplicates:
+                validation_failures.append((idx, compiled["title"], ["duplicate category title (already published)"]))
+                continue
+            print(f"⚠️ Warning: allowing duplicate category title -> '{compiled['title']}'")
+
+        existing_titles.add(norm_title)
         production_puzzles.append(compiled)
 
     if validation_failures:
@@ -159,7 +201,12 @@ def publish_puzzles(queue_path=DEFAULT_QUEUE_PATH, output_path=DEFAULT_OUTPUT_PA
         return
 
     combined_puzzles = existing_puzzles + production_puzzles
-    output_path.write_text(json.dumps(combined_puzzles, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(output_path, combined_puzzles)
+
+    if not keep_queue and queue_path.exists():
+        queue_path.unlink()
+        print(f"🧹 Cleared {queue_path.name} to prevent accidental double-publish.")
+
     print(f"✅ Success! Added {len(production_puzzles)} puzzles ({start_date.isoformat()} → {end_date}). Total archive: {len(combined_puzzles)}.")
 
 
@@ -169,6 +216,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH, help="Path to api/puzzles.json")
     parser.add_argument("--start-date", type=str, default=None, help="Optional YYYY-MM-DD override for first puzzle date")
     parser.add_argument("--dry-run", action="store_true", help="Validate without modifying api/puzzles.json")
+    parser.add_argument("--allow-duplicates", action="store_true", help="Allow publishing titles that already exist")
+    parser.add_argument("--keep-queue", action="store_true", help="Do not delete review_queue.json after publishing")
     args = parser.parse_args()
 
     publish_puzzles(
@@ -176,4 +225,6 @@ if __name__ == "__main__":
         output_path=args.output,
         start_date_override=args.start_date,
         dry_run=args.dry_run,
+        allow_duplicates=args.allow_duplicates,
+        keep_queue=args.keep_queue,
     )
