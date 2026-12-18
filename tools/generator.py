@@ -133,7 +133,7 @@ def generate_puzzles(model_name, output_path=DEFAULT_OUTPUT_PATH):
     config = {
         "response_mime_type": "application/json",
         "response_schema": PuzzleBatch,
-        "max_output_tokens": 32768,
+        "max_output_tokens": 65536,
     }
     if not model_name.startswith("gemini-4"):
         config["temperature"] = 0.85
@@ -176,8 +176,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate a 30-day Sorta puzzle batch via Gemini.")
     parser.add_argument(
         "--model",
-        default=os.environ.get("GEMINI_MODEL", "gemini-3.6-flash"),
-        help="Gemini model ID (default: GEMINI_MODEL env or gemini-3.6-flash)",
+        default=os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen"),
+        help="Gemini model ID (default: GEMINI_MODEL env or gemini-4-hydrogen)",
     )
     parser.add_argument(
         "--output",

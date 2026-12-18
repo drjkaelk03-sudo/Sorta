@@ -187,44 +187,44 @@
     "id": 5,
     "date": "2026-08-21",
     "title": "Global Heat",
-    "unit": "°F",
+    "unit": "\u00b0F",
     "topLabel": "HOTTEST",
     "bottomLabel": "COLDEST",
     "items": [
       {
         "id": "1",
         "title": "SURFACE OF THE SUN",
-        "displayValue": "9,932 °F",
+        "displayValue": "9,932 \u00b0F",
         "numericValue": 9932
       },
       {
         "id": "2",
         "title": "LAVA (AVERAGE)",
-        "displayValue": "2,000 °F",
+        "displayValue": "2,000 \u00b0F",
         "numericValue": 2000
       },
       {
         "id": "3",
         "title": "VENUS (SURFACE)",
-        "displayValue": "867 °F",
+        "displayValue": "867 \u00b0F",
         "numericValue": 867
       },
       {
         "id": "4",
         "title": "DEATH VALLEY RECORD",
-        "displayValue": "134 °F",
+        "displayValue": "134 \u00b0F",
         "numericValue": 134
       },
       {
         "id": "5",
         "title": "SAHARA DESERT AVERAGE",
-        "displayValue": "86 °F",
+        "displayValue": "86 \u00b0F",
         "numericValue": 86
       },
       {
         "id": "6",
         "title": "ROOM TEMPERATURE",
-        "displayValue": "72 °F",
+        "displayValue": "72 \u00b0F",
         "numericValue": 72
       }
     ]
@@ -585,7 +585,7 @@
       },
       {
         "id": "5",
-        "title": "JALAPEÑO",
+        "title": "JALAPE\u00d1O",
         "displayValue": "5,000",
         "numericValue": 5
       },
@@ -1315,19 +1315,19 @@
       },
       {
         "id": "4",
-        "title": "ED SHEERAN (THE ÷ TOUR)",
+        "title": "ED SHEERAN (THE \u00f7 TOUR)",
         "displayValue": "$776 M",
         "numericValue": 776
       },
       {
         "id": "5",
-        "title": "U2 (U2 360°)",
+        "title": "U2 (U2 360\u00b0)",
         "displayValue": "$736 M",
         "numericValue": 736
       },
       {
         "id": "6",
-        "title": "BEYONCÉ (RENAISSANCE)",
+        "title": "BEYONC\u00c9 (RENAISSANCE)",
         "displayValue": "$579 M",
         "numericValue": 579
       }
@@ -1528,37 +1528,37 @@
       {
         "id": "6",
         "title": "Rhenium",
-        "displayValue": "5,596 °C",
+        "displayValue": "5,596 \u00b0C",
         "numericValue": 5596
       },
       {
         "id": "5",
         "title": "Gallium",
-        "displayValue": "2,229 °C",
+        "displayValue": "2,229 \u00b0C",
         "numericValue": 2229
       },
       {
         "id": "1",
         "title": "Water (at sea level)",
-        "displayValue": "100 °C",
+        "displayValue": "100 \u00b0C",
         "numericValue": 100
       },
       {
         "id": "3",
         "title": "Ethanol",
-        "displayValue": "78.37 °C",
+        "displayValue": "78.37 \u00b0C",
         "numericValue": 78.37
       },
       {
         "id": "2",
         "title": "Water (at Mt. Everest summit)",
-        "displayValue": "68 °C (at 8,848m)",
+        "displayValue": "68 \u00b0C (at 8,848m)",
         "numericValue": 68
       },
       {
         "id": "4",
         "title": "Liquid Nitrogen",
-        "displayValue": "-195.79 °C",
+        "displayValue": "-195.79 \u00b0C",
         "numericValue": -195.79
       }
     ]
@@ -1942,37 +1942,37 @@
       {
         "id": "3",
         "title": "Venus",
-        "displayValue": "464 °C",
+        "displayValue": "464 \u00b0C",
         "numericValue": 464
       },
       {
         "id": "4",
         "title": "Mercury (Daytime)",
-        "displayValue": "430 °C (Day)",
+        "displayValue": "430 \u00b0C (Day)",
         "numericValue": 430
       },
       {
         "id": "1",
         "title": "Earth",
-        "displayValue": "15 °C",
+        "displayValue": "15 \u00b0C",
         "numericValue": 15
       },
       {
         "id": "2",
         "title": "Mars",
-        "displayValue": "-62 °C",
+        "displayValue": "-62 \u00b0C",
         "numericValue": -62
       },
       {
         "id": "5",
         "title": "Titan (Saturn's Moon)",
-        "displayValue": "-179 °C",
+        "displayValue": "-179 \u00b0C",
         "numericValue": -179
       },
       {
         "id": "6",
         "title": "Triton (Neptune's Moon)",
-        "displayValue": "-235 °C",
+        "displayValue": "-235 \u00b0C",
         "numericValue": -235
       }
     ]
@@ -1988,37 +1988,37 @@
       {
         "id": "1",
         "title": "Human Hair Strand Width",
-        "displayValue": "70 μm",
+        "displayValue": "70 \u03bcm",
         "numericValue": 70
       },
       {
         "id": "2",
         "title": "Human Red Blood Cell",
-        "displayValue": "8 μm",
+        "displayValue": "8 \u03bcm",
         "numericValue": 8
       },
       {
         "id": "5",
         "title": "PM2.5 Airborne Particulate",
-        "displayValue": "2.5 μm",
+        "displayValue": "2.5 \u03bcm",
         "numericValue": 2.5
       },
       {
         "id": "3",
         "title": "E. coli Bacterium",
-        "displayValue": "2 μm",
+        "displayValue": "2 \u03bcm",
         "numericValue": 2
       },
       {
         "id": "6",
         "title": "Mycoplasma Genitalium Cell",
-        "displayValue": "0.3 μm",
+        "displayValue": "0.3 \u03bcm",
         "numericValue": 0.3
       },
       {
         "id": "4",
         "title": "SARS-CoV-2 Virus Particle",
-        "displayValue": "0.1 μm",
+        "displayValue": "0.1 \u03bcm",
         "numericValue": 0.1
       }
     ]
@@ -2264,37 +2264,37 @@
       {
         "id": "6",
         "title": "Lake Toba Supereruption (74,000 BP)",
-        "displayValue": "2,800 km³",
+        "displayValue": "2,800 km\u00b3",
         "numericValue": 2800
       },
       {
         "id": "5",
         "title": "Mount Tambora (1815)",
-        "displayValue": "175 km³",
+        "displayValue": "175 km\u00b3",
         "numericValue": 175
       },
       {
         "id": "3",
         "title": "Krakatoa (1883)",
-        "displayValue": "25 km³",
+        "displayValue": "25 km\u00b3",
         "numericValue": 25
       },
       {
         "id": "4",
         "title": "Mount Pinatubo (1991)",
-        "displayValue": "10 km³",
+        "displayValue": "10 km\u00b3",
         "numericValue": 10
       },
       {
         "id": "2",
         "title": "Mount Vesuvius (79 AD)",
-        "displayValue": "3.3 km³",
+        "displayValue": "3.3 km\u00b3",
         "numericValue": 3.3
       },
       {
         "id": "1",
         "title": "Mount St. Helens (1980)",
-        "displayValue": "1.3 km³",
+        "displayValue": "1.3 km\u00b3",
         "numericValue": 1.3
       }
     ]
@@ -2756,6 +2756,1386 @@
         "title": "Coconut Water (Unsweetened)",
         "displayValue": "14 grams",
         "numericValue": 14
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "date": "2026-12-18",
+    "title": "Global Theme Park Attendance",
+    "unit": "Annual Visitors (Millions)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Magic Kingdom at Walt Disney World",
+        "displayValue": "17.7 Million Visitors",
+        "numericValue": 17.7
+      },
+      {
+        "id": "2",
+        "title": "Disneyland Park Anaheim",
+        "displayValue": "16.9 Million Visitors",
+        "numericValue": 16.9
+      },
+      {
+        "id": "3",
+        "title": "Universal Studios Japan",
+        "displayValue": "16.0 Million Visitors",
+        "numericValue": 16.0
+      },
+      {
+        "id": "4",
+        "title": "Tokyo Disneyland",
+        "displayValue": "15.1 Million Visitors",
+        "numericValue": 15.1
+      },
+      {
+        "id": "5",
+        "title": "Chimelong Ocean Kingdom",
+        "displayValue": "12.5 Million Visitors",
+        "numericValue": 12.5
+      },
+      {
+        "id": "6",
+        "title": "Efteling Theme Park",
+        "displayValue": "5.4 Million Visitors",
+        "numericValue": 5.4
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "date": "2026-12-19",
+    "title": "Deep Space Probe Distances",
+    "unit": "Distance from Earth (Astronomical Units)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Voyager 1",
+        "displayValue": "162.0 AU",
+        "numericValue": 162.0
+      },
+      {
+        "id": "2",
+        "title": "Voyager 2",
+        "displayValue": "136.0 AU",
+        "numericValue": 136.0
+      },
+      {
+        "id": "3",
+        "title": "Pioneer 10",
+        "displayValue": "133.0 AU",
+        "numericValue": 133.0
+      },
+      {
+        "id": "4",
+        "title": "Pioneer 11",
+        "displayValue": "111.0 AU",
+        "numericValue": 111.0
+      },
+      {
+        "id": "5",
+        "title": "New Horizons",
+        "displayValue": "58.0 AU",
+        "numericValue": 58.0
+      },
+      {
+        "id": "6",
+        "title": "Parker Solar Probe Perihelion",
+        "displayValue": "0.04 AU",
+        "numericValue": 0.04
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "date": "2026-12-20",
+    "title": "Commercial Airliner Capacity",
+    "unit": "Maximum Passenger Seats",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Airbus A380-800",
+        "displayValue": "853 Passengers",
+        "numericValue": 853.0
+      },
+      {
+        "id": "2",
+        "title": "Boeing 747-400 High Capacity",
+        "displayValue": "660 Passengers",
+        "numericValue": 660.0
+      },
+      {
+        "id": "3",
+        "title": "Boeing 777-300ER",
+        "displayValue": "550 Passengers (Single-class)",
+        "numericValue": 550.0
+      },
+      {
+        "id": "4",
+        "title": "Airbus A350-1000",
+        "displayValue": "480 Passengers (Single-class)",
+        "numericValue": 480.0
+      },
+      {
+        "id": "5",
+        "title": "Ilyushin Il-96-400M",
+        "displayValue": "436 Passengers",
+        "numericValue": 436.0
+      },
+      {
+        "id": "6",
+        "title": "Concorde SST",
+        "displayValue": "120 Passengers",
+        "numericValue": 120.0
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "date": "2026-12-21",
+    "title": "Volcanic Eruption Volumes",
+    "unit": "Ejected Tephra Volume (Cubic Kilometers)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "La Garita Supereruption",
+        "displayValue": "5,000 km\u00b3",
+        "numericValue": 5000.0
+      },
+      {
+        "id": "2",
+        "title": "Lake Toba Eruption",
+        "displayValue": "2,800 km\u00b3",
+        "numericValue": 2800.0
+      },
+      {
+        "id": "3",
+        "title": "Yellowstone Huckleberry Ridge",
+        "displayValue": "1,000 km\u00b3",
+        "numericValue": 1000.0
+      },
+      {
+        "id": "4",
+        "title": "Mount Tambora 1815",
+        "displayValue": "160 km\u00b3",
+        "numericValue": 160.0
+      },
+      {
+        "id": "5",
+        "title": "Krakatoa 1883",
+        "displayValue": "25 km\u00b3",
+        "numericValue": 25.0
+      },
+      {
+        "id": "6",
+        "title": "Mount Pinatubo 1991",
+        "displayValue": "10 km\u00b3",
+        "numericValue": 10.0
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "date": "2026-12-22",
+    "title": "Best-Selling Music Singles",
+    "unit": "Estimated Physical & Digital Sales (Millions)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "White Christmas - Bing Crosby",
+        "displayValue": "50 Million Sales",
+        "numericValue": 50.0
+      },
+      {
+        "id": "2",
+        "title": "Candle in the Wind 1997 - Elton John",
+        "displayValue": "33 Million Sales",
+        "numericValue": 33.0
+      },
+      {
+        "id": "3",
+        "title": "Silent Night - Bing Crosby",
+        "displayValue": "30 Million Sales",
+        "numericValue": 30.0
+      },
+      {
+        "id": "4",
+        "title": "Rock Around the Clock - Bill Haley",
+        "displayValue": "25 Million Sales",
+        "numericValue": 25.0
+      },
+      {
+        "id": "5",
+        "title": "We Are the World - USA for Africa",
+        "displayValue": "20 Million Sales",
+        "numericValue": 20.0
+      },
+      {
+        "id": "6",
+        "title": "In the Summertime - Mungo Jerry",
+        "displayValue": "16 Million Sales",
+        "numericValue": 16.0
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "date": "2026-12-23",
+    "title": "Deep Sea Trench Max Depths",
+    "unit": "Depth Below Sea Level (Meters)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Challenger Deep",
+        "displayValue": "10,994 m",
+        "numericValue": 10994.0
+      },
+      {
+        "id": "2",
+        "title": "Horizon Deep",
+        "displayValue": "10,800 m",
+        "numericValue": 10800.0
+      },
+      {
+        "id": "3",
+        "title": "Sirena Deep",
+        "displayValue": "10,714 m",
+        "numericValue": 10714.0
+      },
+      {
+        "id": "4",
+        "title": "Emden Deep",
+        "displayValue": "10,540 m",
+        "numericValue": 10540.0
+      },
+      {
+        "id": "5",
+        "title": "Puerto Rico Trench",
+        "displayValue": "8,376 m",
+        "numericValue": 8376.0
+      },
+      {
+        "id": "6",
+        "title": "Java Trench",
+        "displayValue": "7,450 m",
+        "numericValue": 7450.0
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "date": "2026-12-24",
+    "title": "Comic Book & Legend Lifespans",
+    "unit": "Canon Age (Years)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Vandal Savage",
+        "displayValue": "50,000 Years",
+        "numericValue": 50000.0
+      },
+      {
+        "id": "2",
+        "title": "Thor Odinson",
+        "displayValue": "1,500 Years",
+        "numericValue": 1500.0
+      },
+      {
+        "id": "3",
+        "title": "Wonder Woman (Diana Prince)",
+        "displayValue": "800 Years",
+        "numericValue": 800.0
+      },
+      {
+        "id": "4",
+        "title": "Ra's al Ghul",
+        "displayValue": "600 Years",
+        "numericValue": 600.0
+      },
+      {
+        "id": "5",
+        "title": "Wolverine (Logan)",
+        "displayValue": "137 Years",
+        "numericValue": 137.0
+      },
+      {
+        "id": "6",
+        "title": "Captain America (Steve Rogers)",
+        "displayValue": "105 Years",
+        "numericValue": 105.0
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "date": "2026-12-25",
+    "title": "Heavy Element Atomic Masses",
+    "unit": "Standard Atomic Weight (Atomic Mass Units)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Oganesson",
+        "displayValue": "294 u",
+        "numericValue": 294.0
+      },
+      {
+        "id": "2",
+        "title": "Rutherfordium",
+        "displayValue": "267 u",
+        "numericValue": 267.0
+      },
+      {
+        "id": "3",
+        "title": "Plutonium",
+        "displayValue": "244 u",
+        "numericValue": 244.0
+      },
+      {
+        "id": "4",
+        "title": "Uranium",
+        "displayValue": "238.03 u",
+        "numericValue": 238.03
+      },
+      {
+        "id": "5",
+        "title": "Lead",
+        "displayValue": "207.2 u",
+        "numericValue": 207.2
+      },
+      {
+        "id": "6",
+        "title": "Gold",
+        "displayValue": "196.97 u",
+        "numericValue": 196.97
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "date": "2026-12-26",
+    "title": "Fast Food Burger Calorie Counts",
+    "unit": "Total Energy Content (Kilocalories)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Hardee's Monster Thickburger",
+        "displayValue": "1,300 kcal",
+        "numericValue": 1300.0
+      },
+      {
+        "id": "2",
+        "title": "Burger King Triple Whopper",
+        "displayValue": "1,220 kcal",
+        "numericValue": 1220.0
+      },
+      {
+        "id": "3",
+        "title": "Wendy's Baconator",
+        "displayValue": "960 kcal",
+        "numericValue": 960.0
+      },
+      {
+        "id": "4",
+        "title": "McDonald's Double Quarter Pounder",
+        "displayValue": "740 kcal (With Cheese)",
+        "numericValue": 740.0
+      },
+      {
+        "id": "5",
+        "title": "In-N-Out Double-Double",
+        "displayValue": "670 kcal",
+        "numericValue": 670.0
+      },
+      {
+        "id": "6",
+        "title": "McDonald's Big Mac",
+        "displayValue": "590 kcal (Standard Build)",
+        "numericValue": 590.0
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "date": "2026-12-27",
+    "title": "Ancient Roman Amphitheater Capacity",
+    "unit": "Seating Capacity (Spectators)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Circus Maximus",
+        "displayValue": "150,000 Seats",
+        "numericValue": 150000.0
+      },
+      {
+        "id": "2",
+        "title": "Colosseum of Rome",
+        "displayValue": "50,000 Seats",
+        "numericValue": 50000.0
+      },
+      {
+        "id": "3",
+        "title": "Amphitheatre of El Jem",
+        "displayValue": "35,000 Seats",
+        "numericValue": 35000.0
+      },
+      {
+        "id": "4",
+        "title": "Verona Arena",
+        "displayValue": "30,000 Seats",
+        "numericValue": 30000.0
+      },
+      {
+        "id": "5",
+        "title": "Pula Arena",
+        "displayValue": "23,000 Seats",
+        "numericValue": 23000.0
+      },
+      {
+        "id": "6",
+        "title": "Arles Amphitheatre",
+        "displayValue": "20,000 Seats",
+        "numericValue": 20000.0
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "date": "2026-12-28",
+    "title": "Winter Olympic Host City Altitudes",
+    "unit": "Elevation Above Sea Level (Meters)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Mexico City 1968",
+        "displayValue": "2,240 m",
+        "numericValue": 2240.0
+      },
+      {
+        "id": "2",
+        "title": "Salt Lake City 2002",
+        "displayValue": "1,288 m",
+        "numericValue": 1288.0
+      },
+      {
+        "id": "3",
+        "title": "Calgary 1988",
+        "displayValue": "1,045 m",
+        "numericValue": 1045.0
+      },
+      {
+        "id": "4",
+        "title": "Innsbruck 1976",
+        "displayValue": "574 m",
+        "numericValue": 574.0
+      },
+      {
+        "id": "5",
+        "title": "Nagano 1998",
+        "displayValue": "371 m",
+        "numericValue": 371.0
+      },
+      {
+        "id": "6",
+        "title": "Beijing 2008",
+        "displayValue": "44 m",
+        "numericValue": 44.0
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "date": "2026-12-29",
+    "title": "Nuclear Power Station Capacities",
+    "unit": "Net Electrical Output (Megawatts)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Kashiwazaki-Kariwa Plant",
+        "displayValue": "7,965 MW",
+        "numericValue": 7965.0
+      },
+      {
+        "id": "2",
+        "title": "Bruce Nuclear Generating Station",
+        "displayValue": "6,550 MW",
+        "numericValue": 6550.0
+      },
+      {
+        "id": "3",
+        "title": "Hanul Nuclear Power Plant",
+        "displayValue": "5,881 MW",
+        "numericValue": 5881.0
+      },
+      {
+        "id": "4",
+        "title": "Zaporizhzhia Nuclear Power Plant",
+        "displayValue": "5,700 MW",
+        "numericValue": 5700.0
+      },
+      {
+        "id": "5",
+        "title": "Gravelines Nuclear Power Station",
+        "displayValue": "5,460 MW",
+        "numericValue": 5460.0
+      },
+      {
+        "id": "6",
+        "title": "Paluel Nuclear Power Plant",
+        "displayValue": "5,320 MW",
+        "numericValue": 5320.0
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "date": "2026-12-30",
+    "title": "Iconic Suspension Bridge Spans",
+    "unit": "Main Span Length (Meters)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "1915 \u00c7anakkale Bridge",
+        "displayValue": "2,023 m",
+        "numericValue": 2023.0
+      },
+      {
+        "id": "2",
+        "title": "Akashi Kaiky\u014d Bridge",
+        "displayValue": "1,991 m",
+        "numericValue": 1991.0
+      },
+      {
+        "id": "3",
+        "title": "Yangsigang Yangtze River Bridge",
+        "displayValue": "1,700 m",
+        "numericValue": 1700.0
+      },
+      {
+        "id": "4",
+        "title": "Verrazzano-Narrows Bridge",
+        "displayValue": "1,298 m",
+        "numericValue": 1298.0
+      },
+      {
+        "id": "5",
+        "title": "Golden Gate Bridge",
+        "displayValue": "1,280 m",
+        "numericValue": 1280.0
+      },
+      {
+        "id": "6",
+        "title": "Brooklyn Bridge",
+        "displayValue": "486 m",
+        "numericValue": 486.0
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "date": "2026-12-31",
+    "title": "Microscopic Biological World",
+    "unit": "Average Diameter (Nanometers)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Human Red Blood Cell",
+        "displayValue": "7,500 nm",
+        "numericValue": 7500.0
+      },
+      {
+        "id": "2",
+        "title": "Escherichia coli Bacteria",
+        "displayValue": "2,000 nm",
+        "numericValue": 2000.0
+      },
+      {
+        "id": "3",
+        "title": "Mimivirus Particle",
+        "displayValue": "750 nm",
+        "numericValue": 750.0
+      },
+      {
+        "id": "4",
+        "title": "Smallpox Virus (Variola)",
+        "displayValue": "300 nm",
+        "numericValue": 300.0
+      },
+      {
+        "id": "5",
+        "title": "Mycoplasma genitalium Cell",
+        "displayValue": "200 nm",
+        "numericValue": 200.0
+      },
+      {
+        "id": "6",
+        "title": "SARS-CoV-2 Virion",
+        "displayValue": "120 nm",
+        "numericValue": 120.0
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "date": "2027-01-01",
+    "title": "Social Media Post Record Likes",
+    "unit": "Total Likes (Millions)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Lionel Messi World Cup Photo",
+        "displayValue": "75.3 Million Likes",
+        "numericValue": 75.3
+      },
+      {
+        "id": "2",
+        "title": "World Record Egg Photo",
+        "displayValue": "60.1 Million Likes",
+        "numericValue": 60.1
+      },
+      {
+        "id": "3",
+        "title": "Cristiano Ronaldo Chess Photo",
+        "displayValue": "42.6 Million Likes",
+        "numericValue": 42.6
+      },
+      {
+        "id": "4",
+        "title": "XXXTentacion Final Post",
+        "displayValue": "33.2 Million Likes",
+        "numericValue": 33.2
+      },
+      {
+        "id": "5",
+        "title": "Ariana Grande Wedding Post",
+        "displayValue": "26.3 Million Likes (At peak)",
+        "numericValue": 26.3
+      },
+      {
+        "id": "6",
+        "title": "Billie Eilish Blonde Hair Reveal",
+        "displayValue": "22.0 Million Likes (At peak)",
+        "numericValue": 22.0
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "date": "2027-01-02",
+    "title": "Particle Accelerator Energy Levels",
+    "unit": "Center-of-Mass Energy (Gigaelectronvolts)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Future Circular Collider Concept",
+        "displayValue": "100,000 GeV",
+        "numericValue": 100000.0
+      },
+      {
+        "id": "2",
+        "title": "Large Hadron Collider Run 3",
+        "displayValue": "13,600 GeV",
+        "numericValue": 13600.0
+      },
+      {
+        "id": "3",
+        "title": "Tevatron Collider Peak",
+        "displayValue": "1,960 GeV",
+        "numericValue": 1960.0
+      },
+      {
+        "id": "4",
+        "title": "Relativistic Heavy Ion Collider",
+        "displayValue": "510 GeV",
+        "numericValue": 510.0
+      },
+      {
+        "id": "5",
+        "title": "Super Proton Synchrotron",
+        "displayValue": "450 GeV",
+        "numericValue": 450.0
+      },
+      {
+        "id": "6",
+        "title": "Large Electron-Positron Collider",
+        "displayValue": "209 GeV",
+        "numericValue": 209.0
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "date": "2027-01-03",
+    "title": "High-Speed Aircraft Velocities",
+    "unit": "Maximum Speed (Mach Number)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "SR-71 Blackbird",
+        "displayValue": "Mach 3.3",
+        "numericValue": 3.3
+      },
+      {
+        "id": "2",
+        "title": "Tupolev Tu-144",
+        "displayValue": "Mach 2.15",
+        "numericValue": 2.15
+      },
+      {
+        "id": "3",
+        "title": "Concorde Airliner",
+        "displayValue": "Mach 2.04",
+        "numericValue": 2.04
+      },
+      {
+        "id": "4",
+        "title": "Cessna Citation X+",
+        "displayValue": "Mach 0.935",
+        "numericValue": 0.935
+      },
+      {
+        "id": "5",
+        "title": "Boeing 747-8 Intercontinental",
+        "displayValue": "Mach 0.855",
+        "numericValue": 0.855
+      },
+      {
+        "id": "6",
+        "title": "Airbus A380 Commercial",
+        "displayValue": "Mach 0.850",
+        "numericValue": 0.85
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "date": "2027-01-04",
+    "title": "Historical Empire Land Areas",
+    "unit": "Peak Territory Size (Million km\u00b2)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "British Empire (1920)",
+        "displayValue": "35.5 Million km\u00b2",
+        "numericValue": 35.5
+      },
+      {
+        "id": "2",
+        "title": "Mongol Empire (1270)",
+        "displayValue": "24.0 Million km\u00b2",
+        "numericValue": 24.0
+      },
+      {
+        "id": "3",
+        "title": "Russian Empire (1895)",
+        "displayValue": "22.8 Million km\u00b2",
+        "numericValue": 22.8
+      },
+      {
+        "id": "4",
+        "title": "Qing Dynasty (1790)",
+        "displayValue": "14.7 Million km\u00b2",
+        "numericValue": 14.7
+      },
+      {
+        "id": "5",
+        "title": "Umayyad Caliphate (720)",
+        "displayValue": "11.1 Million km\u00b2",
+        "numericValue": 11.1
+      },
+      {
+        "id": "6",
+        "title": "Roman Empire (117 AD)",
+        "displayValue": "5.0 Million km\u00b2",
+        "numericValue": 5.0
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "date": "2027-01-05",
+    "title": "High-Speed Rail Records",
+    "unit": "Maximum Speed Achieved (km/h)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "L0 Series Maglev Train",
+        "displayValue": "603 km/h",
+        "numericValue": 603.0
+      },
+      {
+        "id": "2",
+        "title": "TGV POS Wheel Rail",
+        "displayValue": "574.8 km/h",
+        "numericValue": 574.8
+      },
+      {
+        "id": "3",
+        "title": "Harmony CRH380A Test",
+        "displayValue": "486.1 km/h (Modified)",
+        "numericValue": 486.1
+      },
+      {
+        "id": "4",
+        "title": "Shanghai Maglev Commercial",
+        "displayValue": "431 km/h (In Service)",
+        "numericValue": 431.0
+      },
+      {
+        "id": "5",
+        "title": "InterCityExpress 3 Test",
+        "displayValue": "407 km/h",
+        "numericValue": 407.0
+      },
+      {
+        "id": "6",
+        "title": "Shinkansen E5 Series",
+        "displayValue": "320 km/h",
+        "numericValue": 320.0
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "date": "2027-01-06",
+    "title": "Space Observatory Mirror Sizes",
+    "unit": "Primary Mirror Diameter (Meters)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Extremely Large Telescope (ELT)",
+        "displayValue": "39.3 m",
+        "numericValue": 39.3
+      },
+      {
+        "id": "2",
+        "title": "Thirty Meter Telescope (TMT)",
+        "displayValue": "30.0 m",
+        "numericValue": 30.0
+      },
+      {
+        "id": "3",
+        "title": "James Webb Space Telescope",
+        "displayValue": "6.5 m",
+        "numericValue": 6.5
+      },
+      {
+        "id": "4",
+        "title": "Herschel Space Observatory",
+        "displayValue": "3.5 m",
+        "numericValue": 3.5
+      },
+      {
+        "id": "5",
+        "title": "Hubble Space Telescope",
+        "displayValue": "2.4 m",
+        "numericValue": 2.4
+      },
+      {
+        "id": "6",
+        "title": "Spitzer Space Telescope",
+        "displayValue": "0.85 m",
+        "numericValue": 0.85
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "date": "2027-01-07",
+    "title": "Extreme Cold Environments",
+    "unit": "Lowest Temperature Recorded (Degrees Celsius)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Death Valley Desert Night",
+        "displayValue": "-5 \u00b0C",
+        "numericValue": -5.0
+      },
+      {
+        "id": "2",
+        "title": "Oymyakon Inhabited Village",
+        "displayValue": "-67.7 \u00b0C",
+        "numericValue": -67.7
+      },
+      {
+        "id": "3",
+        "title": "Vostok Station Antarctica",
+        "displayValue": "-89.2 \u00b0C",
+        "numericValue": -89.2
+      },
+      {
+        "id": "4",
+        "title": "Surface of Dwarf Planet Pluto",
+        "displayValue": "-230 \u00b0C",
+        "numericValue": -230.0
+      },
+      {
+        "id": "5",
+        "title": "Boomerang Nebula Deep Space",
+        "displayValue": "-272 \u00b0C",
+        "numericValue": -272.0
+      },
+      {
+        "id": "6",
+        "title": "Absolute Zero Physical Limit",
+        "displayValue": "-273.15 \u00b0C",
+        "numericValue": -273.15
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "date": "2027-01-08",
+    "title": "Tectonic Plate Shift Velocities",
+    "unit": "Average Drift Speed (Centimeters Per Year)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "East Pacific Rise Boundary",
+        "displayValue": "15.0 cm/yr",
+        "numericValue": 15.0
+      },
+      {
+        "id": "2",
+        "title": "Australian Plate",
+        "displayValue": "7.0 cm/yr",
+        "numericValue": 7.0
+      },
+      {
+        "id": "3",
+        "title": "Indian Plate",
+        "displayValue": "6.0 cm/yr",
+        "numericValue": 6.0
+      },
+      {
+        "id": "4",
+        "title": "Pacific Plate",
+        "displayValue": "5.5 cm/yr",
+        "numericValue": 5.5
+      },
+      {
+        "id": "5",
+        "title": "North American Plate",
+        "displayValue": "2.5 cm/yr",
+        "numericValue": 2.5
+      },
+      {
+        "id": "6",
+        "title": "Eurasian Plate",
+        "displayValue": "2.0 cm/yr",
+        "numericValue": 2.0
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "date": "2027-01-09",
+    "title": "Busiest Air Cargo Hubs",
+    "unit": "Annual Cargo Tonnage (Millions of Metric Tons)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Hong Kong International Airport",
+        "displayValue": "4.3 Million Tons",
+        "numericValue": 4.3
+      },
+      {
+        "id": "2",
+        "title": "Memphis International Airport",
+        "displayValue": "3.8 Million Tons",
+        "numericValue": 3.8
+      },
+      {
+        "id": "3",
+        "title": "Shanghai Pudong International",
+        "displayValue": "3.3 Million Tons",
+        "numericValue": 3.3
+      },
+      {
+        "id": "4",
+        "title": "Ted Stevens Anchorage International",
+        "displayValue": "3.2 Million Tons",
+        "numericValue": 3.2
+      },
+      {
+        "id": "5",
+        "title": "Incheon International Airport",
+        "displayValue": "2.9 Million Tons",
+        "numericValue": 2.9
+      },
+      {
+        "id": "6",
+        "title": "Louisville Muhammad Ali Airport",
+        "displayValue": "2.8 Million Tons",
+        "numericValue": 2.8
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "date": "2027-01-10",
+    "title": "Supercomputer Computing Speeds",
+    "unit": "Peak Performance (PetaFLOPS)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Frontier (Oak Ridge National Lab)",
+        "displayValue": "1,194 PFLOPS",
+        "numericValue": 1194.0
+      },
+      {
+        "id": "2",
+        "title": "Aurora (Argonne National Lab)",
+        "displayValue": "1,012 PFLOPS",
+        "numericValue": 1012.0
+      },
+      {
+        "id": "3",
+        "title": "Eagle (Microsoft Azure)",
+        "displayValue": "561 PFLOPS",
+        "numericValue": 561.0
+      },
+      {
+        "id": "4",
+        "title": "Fugaku (RIKEN Center)",
+        "displayValue": "442 PFLOPS",
+        "numericValue": 442.0
+      },
+      {
+        "id": "5",
+        "title": "LUMI (EuroHPC Joint)",
+        "displayValue": "379 PFLOPS",
+        "numericValue": 379.0
+      },
+      {
+        "id": "6",
+        "title": "Summit (Oak Ridge)",
+        "displayValue": "148 PFLOPS",
+        "numericValue": 148.0
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "date": "2027-01-11",
+    "title": "World's Largest Stadiums",
+    "unit": "Maximum Seating Capacity",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Narendra Modi Stadium",
+        "displayValue": "132,000 Seats",
+        "numericValue": 132000.0
+      },
+      {
+        "id": "2",
+        "title": "Rungrado 1st of May Stadium",
+        "displayValue": "114,000 Seats",
+        "numericValue": 114000.0
+      },
+      {
+        "id": "3",
+        "title": "Michigan Stadium (The Big House)",
+        "displayValue": "107,601 Seats (Official)",
+        "numericValue": 107601.0
+      },
+      {
+        "id": "4",
+        "title": "Beaver Stadium (Penn State)",
+        "displayValue": "106,572 Seats (Official)",
+        "numericValue": 106572.0
+      },
+      {
+        "id": "5",
+        "title": "Ohio Stadium (The Horseshoe)",
+        "displayValue": "102,780 Seats",
+        "numericValue": 102780.0
+      },
+      {
+        "id": "6",
+        "title": "Melbourne Cricket Ground",
+        "displayValue": "100,024 Seats",
+        "numericValue": 100024.0
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "date": "2027-01-12",
+    "title": "Deep Sea Marine Animal Lifespans",
+    "unit": "Maximum Estimated Lifespan (Years)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Glass Sponge Colony",
+        "displayValue": "10,000 Years",
+        "numericValue": 10000.0
+      },
+      {
+        "id": "2",
+        "title": "Deep-Sea Black Coral",
+        "displayValue": "4,260 Years",
+        "numericValue": 4260.0
+      },
+      {
+        "id": "3",
+        "title": "Ocean Quahog Clam",
+        "displayValue": "507 Years",
+        "numericValue": 507.0
+      },
+      {
+        "id": "4",
+        "title": "Greenland Shark",
+        "displayValue": "400 Years",
+        "numericValue": 400.0
+      },
+      {
+        "id": "5",
+        "title": "Bowhead Whale",
+        "displayValue": "211 Years",
+        "numericValue": 211.0
+      },
+      {
+        "id": "6",
+        "title": "Rougheye Rockfish",
+        "displayValue": "205 Years",
+        "numericValue": 205.0
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "date": "2027-01-13",
+    "title": "Broadway Highest Grossing Shows",
+    "unit": "Cumulative Box Office Gross (Billion USD)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "The Lion King Musical",
+        "displayValue": "$1.9 Billion",
+        "numericValue": 1.9
+      },
+      {
+        "id": "2",
+        "title": "Wicked",
+        "displayValue": "$1.6 Billion",
+        "numericValue": 1.6
+      },
+      {
+        "id": "3",
+        "title": "The Phantom of the Opera",
+        "displayValue": "$1.4 Billion",
+        "numericValue": 1.4
+      },
+      {
+        "id": "4",
+        "title": "Hamilton",
+        "displayValue": "$0.9 Billion",
+        "numericValue": 0.9
+      },
+      {
+        "id": "5",
+        "title": "Chicago (1996 Revival)",
+        "displayValue": "$0.75 Billion",
+        "numericValue": 0.75
+      },
+      {
+        "id": "6",
+        "title": "Mamma Mia!",
+        "displayValue": "$0.63 Billion",
+        "numericValue": 0.63
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "date": "2027-01-14",
+    "title": "Historical Empire Durations",
+    "unit": "Total Span of Existence (Years)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Byzantine Empire",
+        "displayValue": "1,123 Years",
+        "numericValue": 1123.0
+      },
+      {
+        "id": "2",
+        "title": "Most Serene Republic of Venice",
+        "displayValue": "1,100 Years",
+        "numericValue": 1100.0
+      },
+      {
+        "id": "3",
+        "title": "Holy Roman Empire",
+        "displayValue": "1,006 Years",
+        "numericValue": 1006.0
+      },
+      {
+        "id": "4",
+        "title": "Khmer Empire",
+        "displayValue": "627 Years",
+        "numericValue": 627.0
+      },
+      {
+        "id": "5",
+        "title": "Ottoman Empire",
+        "displayValue": "624 Years",
+        "numericValue": 624.0
+      },
+      {
+        "id": "6",
+        "title": "Unified Mongol Empire",
+        "displayValue": "162 Years",
+        "numericValue": 162.0
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "date": "2027-01-15",
+    "title": "Electric Vehicle Driving Ranges",
+    "unit": "EPA Rated Distance (Miles)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Lucid Air Grand Touring",
+        "displayValue": "516 Miles",
+        "numericValue": 516.0
+      },
+      {
+        "id": "2",
+        "title": "Rivian R1T Max Pack",
+        "displayValue": "410 Miles (With Dual Motor)",
+        "numericValue": 410.0
+      },
+      {
+        "id": "3",
+        "title": "Tesla Model S Dual-Motor",
+        "displayValue": "405 Miles (19-inch wheels)",
+        "numericValue": 405.0
+      },
+      {
+        "id": "4",
+        "title": "Hyundai Ioniq 6 Long Range",
+        "displayValue": "361 Miles",
+        "numericValue": 361.0
+      },
+      {
+        "id": "5",
+        "title": "Fisker Ocean Extreme",
+        "displayValue": "360 Miles",
+        "numericValue": 360.0
+      },
+      {
+        "id": "6",
+        "title": "Mercedes-Benz EQS 450+",
+        "displayValue": "352 Miles",
+        "numericValue": 352.0
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "date": "2027-01-16",
+    "title": "Geological Epoch Durations",
+    "unit": "Span of Time (Millions of Years)",
+    "topLabel": "HIGHEST",
+    "bottomLabel": "LOWEST",
+    "items": [
+      {
+        "id": "1",
+        "title": "Eocene Epoch",
+        "displayValue": "22.1 Million Years",
+        "numericValue": 22.1
+      },
+      {
+        "id": "2",
+        "title": "Miocene Epoch",
+        "displayValue": "17.8 Million Years",
+        "numericValue": 17.8
+      },
+      {
+        "id": "3",
+        "title": "Oligocene Epoch",
+        "displayValue": "11.0 Million Years",
+        "numericValue": 11.0
+      },
+      {
+        "id": "4",
+        "title": "Paleocene Epoch",
+        "displayValue": "10.0 Million Years",
+        "numericValue": 10.0
+      },
+      {
+        "id": "5",
+        "title": "Pliocene Epoch",
+        "displayValue": "2.78 Million Years",
+        "numericValue": 2.78
+      },
+      {
+        "id": "6",
+        "title": "Pleistocene Epoch",
+        "displayValue": "2.58 Million Years",
+        "numericValue": 2.58
       }
     ]
   }
